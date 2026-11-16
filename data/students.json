@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-10T08:01:22.901Z",
+ "updatedAt": "2026-11-16T07:10:25.776Z",
  "hashAlgo": "fnv1a64",
  "courseSource": "statCourses(正课)",
  "courseCount": 9,
@@ -5643,7 +5643,7 @@
   {
    "name": "金承荣俊",
    "id": "7266101729",
-   "grade": "五年级",
+   "grade": "一年级",
    "gender": "男",
    "school": "-",
    "phoneHash": "371554ac2fb2c5d1",

@@ -2232,6 +2232,13 @@
       var l = s && s.id && byId[String(s.id)];
       if (l && l.customComment) s.customComment = l.customComment;
     });
+    // 内容配置（老师在本机编辑的模板库）以本机为准：
+    // 基准库可能来自云端旧备份（数据量更大时被选中），若不覆盖，本机刚改的
+    // 客观评价库 / 评语库 / 阶段知识点会在这里被旧配置冲掉。
+    if (local.autoLib) base.autoLib = JSON.parse(JSON.stringify(local.autoLib));
+    if (local.commentLib) base.commentLib = JSON.parse(JSON.stringify(local.commentLib));
+    if (local.knowledge) base.knowledge = JSON.parse(JSON.stringify(local.knowledge));
+    if (local.parentScope) base.parentScope = JSON.parse(JSON.stringify(local.parentScope));
   }
 
   /** 把当前数据推送到 GitHub：家长查询页 + 云端备份，触发 Pages 重建，家长立即可查 */

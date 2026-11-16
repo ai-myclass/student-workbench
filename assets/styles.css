@@ -754,6 +754,44 @@ main{position:relative;z-index:1;max-width:1280px;margin:24px auto 80px;padding:
 .btn-add{width:100%;margin-top:12px;border:2.5px dashed var(--line-2);background:transparent;color:var(--primary);font-weight:700;border-radius:16px;padding:12px;transition:all .15s;}
 .btn-add:hover{background:var(--primary-soft);border-color:var(--primary);}
 
+/* 客观评价库管理：按维度分组 */
+.al-modal{width:880px;max-width:96vw;}
+.al-body{display:flex;flex-direction:column;gap:14px;max-height:58vh;overflow-y:auto;padding-right:4px;}
+.al-body::-webkit-scrollbar{width:6px;}
+.al-body::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:999px;}
+.al-group{
+  background:var(--surface-2);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;
+  display:flex;flex-direction:column;gap:10px;transition:background .15s;
+}
+.al-group:hover{background:#fff;}
+.al-group-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.al-group-title{font-size:15px;font-weight:800;color:var(--text);font-family:var(--font-display);}
+.al-group-hint{font-size:12px;color:var(--text-3);font-weight:600;}
+.al-group-badge{
+  font-size:11px;font-weight:800;color:var(--primary-dark);background:var(--primary-soft);
+  border-radius:999px;padding:2px 9px;margin-left:auto;
+}
+.al-list{display:flex;flex-direction:column;gap:8px;}
+.al-row{
+  display:flex;align-items:center;gap:8px;position:relative;padding-right:44px;
+  background:rgba(255,255,255,.72);border:1.5px solid var(--line);border-radius:13px;padding:9px 11px;
+}
+.al-row:hover{background:#fff;}
+.al-row .cl-min,.al-row .cl-max{
+  width:78px;padding:7px 9px;border:1.5px solid var(--line);border-radius:10px;font-size:13px;font-weight:700;
+  color:var(--text);text-align:center;background:rgba(255,255,255,.7);font-family:var(--font-num);transition:border .15s,box-shadow .15s;flex:none;
+}
+.al-row .cl-text{
+  flex:1;min-width:0;padding:9px 11px;border:1.5px solid var(--line);border-radius:11px;
+  font-size:13px;font-weight:600;color:var(--text);font-family:var(--font);line-height:1.55;background:rgba(255,255,255,.7);transition:border .15s,box-shadow .15s;
+}
+.al-row .cl-text:focus,.al-row .cl-min:focus,.al-row .cl-max:focus{
+  outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft);
+}
+.al-row .cl-del{top:50%;transform:translateY(-50%);}
+.al-row .cl-del:hover{transform:translateY(-50%) rotate(90deg);}
+.al-group .btn-add{margin-top:2px;padding:9px;font-size:13px;border-radius:12px;}
+
 /* ── 内容配置页 ── */
 .content-hero{
   display:flex;align-items:center;gap:18px;

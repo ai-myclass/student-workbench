@@ -84,6 +84,8 @@
       if (!d.knowledge) d.knowledge = [];
       // 评语库：按综合分区间的自定义寄语模板；首次使用播种默认模板
       if (!d.commentLib) d.commentLib = defaultCommentLib();
+      // 系统自动客观评价库：按维度（总体基调/听课/答题/作业）分组的区间模板
+      if (!d.autoLib) d.autoLib = SWBShare.defaultAutoLib();
       // 家长可见范围：老师选择家长查询端可展示的讲次与阶段数据；缺省为全部可见
       if (!d.parentScope) d.parentScope = defaultParentScope();
       else {
@@ -1204,7 +1206,7 @@
     save();
     var s = currentDrawer.student;
     var drawerCourses = (db.statCourses && db.statCourses.length) ? db.statCourses : db.courses;
-    var autoPrev = SWBShare.buildTeacherComment(s, drawerCourses);
+    var autoPrev = SWBShare.buildTeacherComment(s, drawerCourses, db.autoLib);
     var customPrev = s.customComment ? s.customComment : SWBShare.resolveCustomComment(s, db.commentLib || [], '');
     var pv = $('#cmtFullPreview');
     if (pv) pv.textContent = (autoPrev + (customPrev ? '\n' + customPrev : '')) || '（暂无学习数据，暂不能生成评语）';
@@ -1259,7 +1261,7 @@
   function accFloorFor(s) { return SWBShare.accFloorFor(s); }
 
   /** 依据学习数据自动生成教师评语（亲切、鼓励、有温度） */
-  function buildTeacherComment(s, courses) { return SWBShare.buildTeacherComment(s, courses); }
+  function buildTeacherComment(s, courses) { return SWBShare.buildTeacherComment(s, courses, db.autoLib); }
   function arrMean(arr) { var t = 0; arr.forEach(function (v) { t += v; }); return t / arr.length; }
   function wrapText(ctx, text, maxW) {
     var out = [], line = '';
@@ -1291,7 +1293,7 @@
       return { name: k.name || '阶段知识点', lessons: k.lessons || [], points: k.points };
     });
     // 评语：系统自动客观评价 + 老师自定义（评语库按综合分匹配 / 学员专属覆盖）
-    var autoComment = SWBShare.buildTeacherComment(s, courses);
+    var autoComment = SWBShare.buildTeacherComment(s, courses, db.autoLib);
     var customComment = SWBShare.resolveCustomComment(s, db.commentLib || [], s.customComment || '');
     SWBShare.draw(cv, s, courses, {
       metrics: chosen,
@@ -1457,6 +1459,97 @@
     closeCommentLib();
   }
 
+  /* ---------------- 客观评价库管理 ---------------- */
+  /** 取得当前客观评价库（缺省回落默认模板；四个维度键始终存在） */
+  function currentAutoLib() {
+    var lib = db.autoLib;
+    if (!lib || typeof lib !== 'object') lib = SWBShare.defaultAutoLib();
+    // 补齐缺失的维度键（避免渲染时显示默认、但读取时被当成"空数组=不显示"）
+    SWBShare.AUTO_LIB_DIMS.forEach(function (dim) {
+      if (!Object.prototype.hasOwnProperty.call(lib, dim.key)) {
+        lib[dim.key] = (SWBShare.defaultAutoLib()[dim.key] || []).slice();
+      }
+    });
+    return lib;
+  }
+  function openAutoLib() {
+    renderAutoLibList();
+    $('#alMask').hidden = false; $('#alModal').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeAutoLib() {
+    $('#alMask').hidden = true; $('#alModal').hidden = true;
+    document.body.style.overflow = '';
+  }
+  function renderAutoLibList() {
+    var lib = currentAutoLib();
+    var dims = SWBShare.AUTO_LIB_DIMS;
+    var html = '';
+    dims.forEach(function (dim) {
+      // 维度键存在 → 用库里的（可能为空数组 = 该段不显示）；不存在 → 显示默认模板供参考
+      var has = Object.prototype.hasOwnProperty.call(lib, dim.key);
+      var list = has ? (Array.isArray(lib[dim.key]) ? lib[dim.key] : []) : (SWBShare.defaultAutoLib()[dim.key] || []);
+      html += '<div class="al-group" data-dim="' + dim.key + '">' +
+        '<div class="al-group-head">' +
+          '<span class="al-group-title">' + esc(dim.label) + '</span>' +
+          '<span class="al-group-hint">区间按百分比匹配，命中即显示</span>' +
+          '<span class="al-group-badge">' + list.length + ' 条' + (has && !list.length ? '（该段不显示）' : '') + '</span>' +
+        '</div>' +
+        '<div class="al-list">' +
+          list.map(function (t, i) {
+            var min = (t.min != null) ? Math.round(t.min) : 0;
+            var max = (t.max != null) ? Math.round(t.max) : 100;
+            return '<div class="al-row" data-i="' + i + '">' +
+              '<input class="cl-min" type="number" step="1" min="0" max="100" value="' + min + '" placeholder="最低" title="区间下限（%）">' +
+              '<span class="cl-dash">–</span>' +
+              '<input class="cl-max" type="number" step="1" min="0" max="100" value="' + max + '" placeholder="最高" title="区间上限（%）">' +
+              '<input class="cl-text" placeholder="文案，可用 {value}（该维度百分比）与 {name}（学员姓名）" value="' + esc(t.text || '') + '">' +
+              '<button class="cl-del" data-del="' + i + '" aria-label="删除">×</button>' +
+              '</div>';
+          }).join('') +
+        '</div>' +
+        '<button class="btn btn-ghost btn-add" data-add="' + dim.key + '">＋ 新增' + esc(dim.label) + '模板</button>' +
+      '</div>';
+    });
+    $('#alBody').innerHTML = html;
+  }
+  /**
+   * 从弹层 DOM 读取全部维度，构造 autoLib。
+   * @param {boolean} keepEmpty 是否保留空文案行（编辑中用；保存时传 false 丢弃未填写的草稿行）
+   */
+  function readAutoLibFromDom(keepEmpty) {
+    var lib = {};
+    Array.prototype.forEach.call($('#alBody').querySelectorAll('.al-group'), function (g) {
+      var key = g.getAttribute('data-dim');
+      var list = [];
+      Array.prototype.forEach.call(g.querySelectorAll('.al-row'), function (row) {
+        var min = parseFloat(row.querySelector('.cl-min').value);
+        var max = parseFloat(row.querySelector('.cl-max').value);
+        var text = row.querySelector('.cl-text').value.trim();
+        if (isNaN(min)) min = 0;
+        if (isNaN(max)) max = 100;
+        if (min > max) { var t = min; min = max; max = t; }
+        if (text || keepEmpty) list.push({ min: min, max: max, text: text });
+      });
+      lib[key] = list;
+    });
+    return lib;
+  }
+  function saveAutoLib() {
+    var lib = readAutoLibFromDom();
+    db.autoLib = lib;
+    save();
+    toast('已保存客观评价库');
+    closeAutoLib();
+  }
+  function resetAutoLib() {
+    if (!confirm('确定恢复默认文案吗？\n当前编辑的所有模板会还原成系统内置的默认评价。')) return;
+    db.autoLib = SWBShare.defaultAutoLib();
+    save();
+    renderAutoLibList();
+    toast('已恢复默认文案（尚未保存，点「保存客观评价库」生效）');
+  }
+
   /* ---------------- 家长可见范围配置 ---------------- */
   /** 内容配置卡片上的状态提示：当前家长端可见讲次数 + 阶段数据开关 */
   function renderScopeStat() {
@@ -1604,8 +1697,8 @@
     if (s) {
       var cc = (s.customComment || '').trim();
       var drawerCourses = (db.statCourses && db.statCourses.length) ? db.statCourses : db.courses;
-      var autoPrev = SWBShare.buildTeacherComment(s, drawerCourses);
-      var customPrev = cc ? cc : SWBShare.resolveCustomComment(s, db.commentLib || [], '');
+    var autoPrev = SWBShare.buildTeacherComment(s, drawerCourses, db.autoLib);
+    var customPrev = cc ? cc : SWBShare.resolveCustomComment(s, db.commentLib || [], '');
       var fullPrev = autoPrev + (customPrev ? '\n\n' + customPrev : '');
       html += '<div class="card"><div class="lesson-head"><h3>老师自定义评语</h3>' +
         '<span class="sub" style="font-size:11.5px;color:#94A3B8">显示在家长分享图，留空则按评语库综合分匹配</span></div>' +
@@ -2738,6 +2831,41 @@
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !$('#clModal').hidden) closeCommentLib();
+    });
+
+    // 客观评价库管理
+    $('#btnOpenAutoLib').addEventListener('click', openAutoLib);
+    $('#alSave').addEventListener('click', saveAutoLib);
+    $('#alReset').addEventListener('click', resetAutoLib);
+    $('#alClose').addEventListener('click', closeAutoLib);
+    $('#alClose2').addEventListener('click', closeAutoLib);
+    $('#alMask').addEventListener('click', closeAutoLib);
+    $('#alBody').addEventListener('click', function (e) {
+      // 删除某维度下的一行
+      var del = e.target.closest('.cl-del');
+      if (del) {
+        var group = del.closest('.al-group');
+        var i = parseInt(del.getAttribute('data-del'), 10);
+        var rows = group.querySelectorAll('.al-row');
+        if (rows[i]) rows[i].remove();
+        db.autoLib = readAutoLibFromDom(true);   // 保留未填写的草稿行，避免行数错乱
+        renderAutoLibList();
+        return;
+      }
+      // 在某维度下新增一行
+      var add = e.target.closest('[data-add]');
+      if (add) {
+        var key = add.getAttribute('data-add');
+        var lib2 = readAutoLibFromDom(true);
+        if (!lib2[key]) lib2[key] = [];
+        lib2[key].push({ min: 0, max: 100, text: '' });
+        db.autoLib = lib2;
+        renderAutoLibList();
+        return;
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !$('#alModal').hidden) closeAutoLib();
     });
 
     /* ---------------- 教学日历 / 每日教学任务 ---------------- */

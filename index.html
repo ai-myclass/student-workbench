@@ -457,6 +457,15 @@
         </div>
         <button class="btn btn-primary" id="btnOpenCommentLib" data-page-node-id="openCl">管理评语库</button>
       </div>
+
+      <div class="card feature-card al" data-page-node-id="featAl">
+        <div class="feature-ico" data-page-node-id="featAlIco">📊</div>
+        <div class="feature-body" data-page-node-id="featAlBody">
+          <h3 data-page-node-id="featAlTitle">客观评价库</h3>
+          <p data-page-node-id="featAlDesc">编辑「系统自动客观评价」的文案。按<b>总体基调、有效听课率、答题正确率、练习完成率</b>四个维度分别配置区间模板，命中哪档就显示哪句。<code>{value}</code> 会替换为该维度百分比，<code>{name}</code> 替换为学员姓名。</p>
+        </div>
+        <button class="btn btn-primary" id="btnOpenAutoLib" data-page-node-id="openAl">管理客观评价</button>
+      </div>
     </div>
 
     <div class="card content-note" data-page-node-id="contentNote">
@@ -670,6 +679,22 @@
   <div class="modal-actions">
     <button class="btn btn-primary" id="clSave" data-page-node-id="clSave">保存评语库</button>
     <button class="btn btn-ghost" id="clClose2" data-page-node-id="clClose2">关闭</button>
+  </div>
+</div>
+
+<!-- ============ 客观评价库管理 ============ -->
+<div class="drawer-mask" id="alMask" hidden></div>
+<div class="modal-card al-modal" id="alModal" hidden>
+  <div class="modal-head">
+    <h3 data-page-node-id="alTitle">📊 客观评价库管理</h3>
+    <button class="modal-x" id="alClose" aria-label="关闭">×</button>
+  </div>
+  <p class="modal-tip" data-page-node-id="alTip">这里编辑的是家长分享图与查询页里的<b>「系统自动客观评价」</b>。按四个维度分别配置区间模板，学员数据落在哪一档就显示哪一句；<code>{value}</code> 会替换为该维度的百分比数值，<code>{name}</code> 替换为学员姓名。留空的维度不会显示。</p>
+  <div class="al-body" id="alBody"></div>
+  <div class="modal-actions">
+    <button class="btn btn-primary" id="alSave" data-page-node-id="alSave">保存客观评价库</button>
+    <button class="btn btn-ghost" id="alReset" data-page-node-id="alReset">恢复默认文案</button>
+    <button class="btn btn-ghost" id="alClose2" data-page-node-id="alClose2">关闭</button>
   </div>
 </div>
 

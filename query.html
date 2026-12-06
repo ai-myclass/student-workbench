@@ -312,7 +312,7 @@ function loadData(cb) {
       DATA = d;
       loaded = true;
       var n = (d.students && d.students.length) || 0;
-      dataHint.textContent = d.updatedAt ? ('数据更新于 ' + fmtDate(d.updatedAt)) : '';
+      dataHint.textContent = '数据由辅导老师定期更新';
       cb();
     })
     .catch(function (e) {
@@ -322,13 +322,6 @@ function loadData(cb) {
       cb();
     });
 }
-function fmtDate(iso) {
-  if (!iso) return '—';
-  var d = new Date(iso);
-  if (isNaN(d.getTime())) return '—';
-  return (d.getMonth() + 1) + '月' + d.getDate() + '日';
-}
-
 /* ═══════════════ 查询 ═══════════════ */
 function doSearch() {
   hideErr();
@@ -387,7 +380,7 @@ function showResult(s) {
       knowledge: s.knowledge || [],
       autoComment: (s.comment && s.comment.auto) || '',
       customComment: (s.comment && s.comment.custom) || '',
-      footer: '学员学习数据统计工作台 · ' + fmtDate(DATA.updatedAt) + '更新'
+      footer: '学员学习数据统计工作台'
     });
 
     // 页面评语卡片：系统自动评语与老师寄语合并为一段展示

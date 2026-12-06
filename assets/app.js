@@ -33,6 +33,8 @@
   var db = load();
   var view = 'dashboard';
   var keyword = '';
+  var batchTokens = [];          // 批量查询：粘贴的学员 ID / 手机号（精确匹配）
+  var batchPanelOpen = false;    // 批量查询面板是否展开
   var sortKey = 'score';         // 当前排序字段（name/grade/listen/accuracy/homework/score/minutes/attend/effective）
   var sortDir = 'desc';          // 'asc' | 'desc' | null（null 表示不按该列排）
   var filterGrade = '';
@@ -578,6 +580,65 @@
     return false;
   }
 
+  /* ---------- 批量查询：ID / 手机号精确匹配 ---------- */
+  /** 空格 / 换行 / 常见标点均可作为分隔符；留空项自动忽略 */
+  function parseBatchTokens(raw) {
+    return String(raw == null ? '' : raw)
+      .split(/[\s,，;；、]+/)
+      .map(function (t) { return t.trim(); })
+      .filter(function (t) { return !!t; });
+  }
+  function batchKey(v) {
+    return String(v == null ? '' : v).toLowerCase().replace(/[\s\-()（）]/g, '');
+  }
+  function batchDigits(v) {
+    return String(v == null ? '' : v).replace(/\D/g, '');
+  }
+  function batchDigitVariants(v) {
+    var d = batchDigits(v);
+    var out = d ? [d] : [];
+    if (d.length === 13 && d.indexOf('86') === 0) out.push(d.slice(2));
+    return out;
+  }
+  function batchTokenMatch(token, s) {
+    var k = batchKey(token);
+    if (!k) return false;
+    if (batchKey(s.id) === k || batchKey(s.phone) === k) return true;
+    var variants = batchDigitVariants(k);
+    for (var i = 0; i < variants.length; i++) {
+      var d = variants[i];
+      if (d.length >= 6 && (batchDigits(s.id) === d || batchDigits(s.phone) === d)) return true;
+    }
+    return false;
+  }
+  function matchBatch(s) {
+    if (!batchTokens.length) return true;
+    for (var i = 0; i < batchTokens.length; i++) {
+      if (batchTokenMatch(batchTokens[i], s)) return true;
+    }
+    return false;
+  }
+  function updateBatchStatus(list) {
+    var el = $('#batchQueryStatus');
+    if (!el) return;
+    if (!batchTokens.length) {
+      el.className = 'bq-status';
+      el.textContent = 'ID、手机号之间用空格分隔；也支持从表格批量复制后直接粘贴。';
+      el.title = '';
+      return;
+    }
+    var hit = {};
+    list.forEach(function (s) {
+      batchTokens.forEach(function (t, i) { if (batchTokenMatch(t, s)) hit[i] = 1; });
+    });
+    var hitCount = Object.keys(hit).length;
+    var miss = batchTokens.filter(function (_, i) { return !hit[i]; });
+    el.className = 'bq-status ' + (hitCount ? 'on' : 'warn');
+    el.textContent = '已输入 ' + batchTokens.length + ' 项，命中 ' + list.length + ' 名学员' +
+      (miss.length ? '；未找到 ' + miss.length + ' 项' : '');
+    el.title = miss.length ? '未找到：' + miss.join(' ') : '全部匹配成功';
+  }
+
   /** 年级排序权重（一年级<二年级<…<初一<…），未知置末 */
   function gradeRank(g) {
     var order = ['未填写', '一年级', '二年级', '三年级', '四年级', '五年级', '六年级', '预初', '初一', '初二', '初三', '高一', '高二', '高三'];
@@ -712,6 +773,7 @@
         if (!passRange(s, 'homework')) return false;
         if (!passRange(s, 'score')) return false;
       }
+      if (batchTokens.length) return matchBatch(s);
       return matchKeyword(keyword.trim(), s.name, s.id, s.phone, s.nickname);
     });
     if (sortDir) list.sort(cmpBy(sortKey, sortDir));
@@ -755,7 +817,8 @@
     var colspan = colCount;
     if (!list.length) {
       body.innerHTML = '<tr><td colspan="' + colspan + '"><div class="empty-tip">' +
-        (db.students.length ? '没有匹配的学员，换个关键词试试'
+        (db.students.length
+          ? (batchTokens.length ? '没有匹配的学员，请检查粘贴的 ID / 手机号' : '没有匹配的学员，换个关键词试试')
           : '还没有学员数据 ——<br><button class="btn btn-primary" data-demo="1" style="margin-top:12px">载入示例数据</button>') +
         '</div></td></tr>';
     } else {
@@ -796,8 +859,10 @@
     }
     $('#tableCount').textContent = db.students.length
       ? '显示 ' + list.length + ' / ' + db.students.length + ' 名学员' +
+        (batchTokens.length ? '（批量查询：' + batchTokens.length + ' 项）' : '') +
         (lessonScope ? '（统计范围：' + shortName(lessonScope) + '）' : '')
       : '';
+    updateBatchStatus(list);
     syncCheckState();
     updateBatchBar();
   }
@@ -839,6 +904,54 @@
     copyText(vals.join(' ')).then(function () {
       toast('已复制 ' + vals.length + ' 个' + label + '（空格分隔）');
     }).catch(function () { toast('复制失败，请手动选择'); });
+  }
+
+  /** 执行批量查询：只认学员 ID / 手机号，精确匹配；会清掉keyword与年级/指标筛选以免干扰结果 */
+  function runBatchQuery() {
+    var input = $('#batchQueryInput');
+    var tokens = parseBatchTokens(input ? input.value : '');
+    if (!tokens.length) {
+      toast('请先粘贴学员 ID 或手机号');
+      if (input) input.focus();
+      return;
+    }
+    batchTokens = tokens;
+    keyword = '';
+    $('#searchInput').value = '';
+    $('#clearSearch').hidden = true;
+    filterGrade = '';
+    filterMatch = '';
+    clearRanges();
+    rangePanelOpen = false;
+    $('#rangePanel').hidden = true;
+    var rt = $('#btnRangeToggle');
+    if (rt) {
+      rt.classList.remove('open');
+      var rc = rt.querySelector('.caret');
+      if (rc) rc.textContent = '▾';
+    }
+    selectedIds = {};
+    renderStudents();
+    toast('批量查询完成，命中 ' + filtered().length + ' 名学员');
+  }
+
+  /** 关闭并清空批量查询条件 */
+  function clearBatchQuery(render) {
+    batchTokens = [];
+    batchPanelOpen = false;
+    var panel = $('#batchQueryPanel');
+    if (panel) panel.hidden = true;
+    var btn = $('#btnBatchQuery');
+    if (btn) {
+      btn.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      var caret = btn.querySelector('.caret');
+      if (caret) caret.textContent = '▾';
+    }
+    var input = $('#batchQueryInput');
+    if (input) input.value = '';
+    updateBatchStatus([]);
+    if (render !== false) renderStudents();
   }
 
   function matchBadge(s) {
@@ -2451,6 +2564,7 @@
       repairLessonAccuracy(db); // 自愈：单讲正确率统一为「答对/作答」
       lessonScope = ''; keyword = ''; filterGrade = ''; filterMatch = ''; archiveKw = ''; archiveFilter = '';
       sortKey = 'score'; sortDir = 'desc'; clearRanges(); rangePanelOpen = false; selectedIds = {};
+      clearBatchQuery(false);
       $('#searchInput').value = ''; $('#archiveSearch').value = '';
       save(); renderAll();
       var when = json.updatedAt ? new Date(json.updatedAt).toLocaleString('zh-CN') : '未知时间';
@@ -2501,11 +2615,28 @@
     var si = $('#searchInput');
     si.addEventListener('input', function () {
       keyword = si.value;
+      if (keyword && batchTokens.length) clearBatchQuery(false);
       $('#clearSearch').hidden = !keyword;
       renderStudents();
     });
     $('#clearSearch').addEventListener('click', function () {
       si.value = ''; keyword = ''; $('#clearSearch').hidden = true; renderStudents(); si.focus();
+    });
+
+    // 批量查询（ID / 手机号，空格分隔；支持换行 / 逗号）
+    $('#btnBatchQuery').addEventListener('click', function () {
+      batchPanelOpen = !batchPanelOpen;
+      $('#batchQueryPanel').hidden = !batchPanelOpen;
+      this.classList.toggle('open', batchPanelOpen);
+      this.setAttribute('aria-expanded', batchPanelOpen ? 'true' : 'false');
+      var caret = this.querySelector('.caret');
+      if (caret) caret.textContent = batchPanelOpen ? '▴' : '▾';
+      if (batchPanelOpen) $('#batchQueryInput').focus();
+    });
+    $('#btnBatchQueryRun').addEventListener('click', runBatchQuery);
+    $('#btnBatchQueryClear').addEventListener('click', function () { clearBatchQuery(true); });
+    $('#batchQueryInput').addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); runBatchQuery(); }
     });
     // 表头排序：点击带 data-sort 的 <th> 切换 正序 / 倒序 / 取消
     $('#stuHead').addEventListener('click', function (e) {
@@ -2746,6 +2877,7 @@
       db = SWB.refresh(SWB.emptyDB());
       lessonScope = ''; keyword = ''; filterGrade = ''; filterMatch = ''; archiveKw = ''; archiveFilter = '';
       sortKey = 'score'; sortDir = 'desc'; clearRanges(); rangePanelOpen = false; selectedIds = {};
+      clearBatchQuery(false);
       $('#searchInput').value = ''; $('#archiveSearch').value = '';
       save(); renderAll();
       toast('已清空数据');

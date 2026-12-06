@@ -132,10 +132,11 @@
       <div class="search-bar" data-page-node-id="vVC9SFATxbdxH0RJhL548L">
         <div class="search-input" data-page-node-id="9BvUkv1rMn59vggvb8MCjs">
           <svg viewBox="0 0 24 24" width="18" height="18" data-page-node-id="ottTEwGREOBukE2Ms67CCZ"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2" fill="none" data-page-node-id="6ZF7FFb456aFRUm3xrVlyL"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" data-page-node-id="ipkJhmgu9cHZiuQg0lzAd2"/></svg>
-          <input type="text" id="searchInput" placeholder="输入姓名 / 手机号 / 学员 ID 快速查找" autocomplete="off" data-page-node-id="yaMv6vCLgmIuLBM97J5Htp" />
+          <input type="text" id="searchInput" placeholder="输入姓名 / 手机号 / 学员 ID；批量查询请点右侧按钮" autocomplete="off" data-page-node-id="yaMv6vCLgmIuLBM97J5Htp" />
           <button class="clear-btn" id="clearSearch" hidden data-page-node-id="jKjxGHcv6YwTEPrqPBuHNt">&times;</button>
         </div>
         <div class="filters" data-page-node-id="EEIfHOa7EbPI9fK4ApRvIK">
+          <button type="button" id="btnBatchQuery" class="filter-btn" aria-expanded="false">批量查询<span class="caret">▾</span></button>
           <select id="filterGrade" data-page-node-id="uFVjsxAhXqlgaBtp5p0YSP"><option value="" data-page-node-id="9QI7nZZsHqabUIPAXlIR7N">全部年级</option></select>
           <select id="filterMatch" hidden data-page-node-id="PGtta14SCWEKSSgYCVtoI7">
             <option value="" data-page-node-id="kkmiKtpcXZG2HbFLMMvOLK">全部匹配</option>
@@ -143,6 +144,15 @@
             <option value="no" data-page-node-id="mEJWikdA2ydVh9bvQdNfuI">未在学情表</option>
           </select>
           <button type="button" id="btnRangeToggle" class="filter-btn">指标筛选<span class="caret">▾</span></button>
+        </div>
+      </div>
+      <div class="batch-query-panel" id="batchQueryPanel" hidden>
+        <label class="bq-label" for="batchQueryInput">粘贴学员 ID 或手机号，精确匹配并列出全部学员</label>
+        <textarea id="batchQueryInput" rows="2" spellcheck="false" placeholder="例如：6225285362 13299831010 7445754781（空格分隔，也支持换行 / 逗号）"></textarea>
+        <div class="bq-actions">
+          <span class="bq-status" id="batchQueryStatus">ID、手机号之间用空格分隔；也支持从表格批量复制后直接粘贴。</span>
+          <button type="button" id="btnBatchQueryClear" class="btn btn-ghost btn-sm">清空条件</button>
+          <button type="button" id="btnBatchQueryRun" class="btn btn-primary btn-sm">查询</button>
         </div>
       </div>
       <div class="range-panel" id="rangePanel" hidden>

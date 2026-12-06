@@ -336,6 +336,25 @@ main{position:relative;z-index:1;max-width:1280px;margin:24px auto 80px;padding:
 .range-tip{font-size:12.5px;font-weight:700;color:var(--primary);font-family:var(--font);}
 .range-tip.on::before{content:"●";font-size:8px;margin-right:5px;vertical-align:middle;}
 
+/* ---------- 批量查询面板 ---------- */
+.batch-query-panel{
+  margin:-4px 0 16px;padding:16px 18px;border-radius:var(--r-md);
+  background:#fff;border:1.5px solid var(--line);box-shadow:var(--shadow-sm);
+}
+.bq-label{display:block;margin-bottom:8px;font-size:12.5px;font-weight:700;color:var(--text-2);font-family:var(--font);}
+#batchQueryInput{
+  width:100%;min-height:64px;resize:vertical;padding:10px 12px;border-radius:var(--r-sm);
+  border:1.5px solid var(--line);outline:none;background:rgba(242,243,245,.6);
+  font-size:13px;line-height:1.6;color:var(--text);font-family:var(--font-num);word-break:break-all;
+  transition:border .15s,box-shadow .15s;
+}
+#batchQueryInput::placeholder{color:var(--text-3);font-family:var(--font);}
+#batchQueryInput:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft);}
+.bq-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:12px;flex-wrap:wrap;}
+.bq-status{flex:1;min-width:220px;font-size:12.5px;color:var(--text-3);font-family:var(--font);line-height:1.5;}
+.bq-status.on{color:var(--primary);font-weight:700;}
+.bq-status.warn{color:var(--red);font-weight:700;}
+
 /* ---------- 学员表 ---------- */
 .table-scroll{overflow-x:auto;border-radius:var(--r-md);}
 .stu-table{width:100%;border-collapse:separate;border-spacing:0 6px;min-width:820px;}

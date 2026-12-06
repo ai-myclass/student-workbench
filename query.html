@@ -227,7 +227,6 @@
       <button id="searchBtn">查 询</button>
     </div>
     <div class="err" id="errMsg"></div>
-    <div class="hint" id="dataHint">正在加载数据…</div>
   </div>
 
   <div class="result" id="result">
@@ -279,7 +278,6 @@ function phoneHash(phone) {
 var phoneInput = document.getElementById('phoneInput');
 var searchBtn  = document.getElementById('searchBtn');
 var errMsg     = document.getElementById('errMsg');
-var dataHint   = document.getElementById('dataHint');
 var result     = document.getElementById('result');
 var resultTitle= document.getElementById('resultTitle');
 var saveBtn    = document.getElementById('saveBtn');
@@ -311,13 +309,10 @@ function loadData(cb) {
     .then(function (d) {
       DATA = d;
       loaded = true;
-      var n = (d.students && d.students.length) || 0;
-      dataHint.textContent = '数据由辅导老师定期更新';
       cb();
     })
     .catch(function (e) {
       loaded = false;
-      dataHint.textContent = '数据加载失败，请稍后重试';
       console.error('数据加载失败:', e.message);
       cb();
     });

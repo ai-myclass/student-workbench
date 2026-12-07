@@ -131,12 +131,20 @@
     if (key === 'score') return lessonScore(l);
     return null;
   }
-  /** 导出展示时答题正确率的最低下限（76%~80%，按学员稳定浮动） */
-  function accFloorFor(s) {
-    var key = (s.id || '') + '|' + (s.name || '');
-    var h = 0;
-    for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
-    return 76 + (h % 5);
+  /** 导出展示时答题正确率的最低下限（75%~80%）。
+   *  传 lesson 时按「学员 + 讲次」稳定浮动，避免同学员所有低分讲次被抬成同一个数。 */
+  function accFloorFor(s, lesson) {
+    var key = ((s && s.id) || '') + '|' + ((s && s.name) || '') + (lesson ? '|' + lesson : '');
+    // FNV-1a + 雪崩混合：避免「第1讲/第2讲…」这种连续键得到连续递增的下限值
+    var h = 0x811c9dc5;
+    for (var i = 0; i < key.length; i++) {
+      h ^= key.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b) >>> 0;
+    h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35) >>> 0;
+    h ^= h >>> 16; h >>>= 0;
+    return 75 + (h % 6);
   }
 
   /* ---------------- 教师评语 ---------------- */

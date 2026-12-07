@@ -142,12 +142,20 @@
     return parts.join('');
   }
 
-  /** 导出展示时答题正确率的最低下限（按学员稳定浮动 76~80） */
-  function accFloorFor(s) {
-    var key = (s.id || '') + '|' + (s.name || '');
-    var h = 0;
-    for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
-    return 76 + (h % 5);
+  /** 导出展示时答题正确率的最低下限（75~80）。
+   *  传 lesson 时按「学员 + 讲次」稳定浮动，避免同学员所有低分讲次被抬成同一个数。 */
+  function accFloorFor(s, lesson) {
+    var key = ((s && s.id) || '') + '|' + ((s && s.name) || '') + (lesson ? '|' + lesson : '');
+    // FNV-1a + 雪崩混合：避免「第1讲/第2讲…」这种连续键得到连续递增的下限值
+    var h = 0x811c9dc5;
+    for (var i = 0; i < key.length; i++) {
+      h ^= key.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b) >>> 0;
+    h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35) >>> 0;
+    h ^= h >>> 16; h >>>= 0;
+    return 75 + (h % 6);
   }
 
   /** 解析老师自定义评语：学员专属 override 优先，否则按综合分从评语库匹配区间模板 */
@@ -238,7 +246,7 @@
 
     // 阶段知识点：stage 模型（name + lessons[] + points[]），按阶段汇总
     var showStageKnowledge = scope.showStageKnowledge !== false;
-    // 数据展示开关：开启后家长端答题正确率不低于按学员稳定浮动的下限（76%~80%）
+    // 数据展示开关：开启后家长端答题正确率不低于按学员/讲次稳定浮动的下限（75%~80%）
     var floorAccuracy = scope.floorAccuracy === true;
     var stageKnowledge = [];
     if (showStageKnowledge) {
@@ -273,11 +281,25 @@
       var name = r.name || (learn && learn.name) || (rosterRec && rosterRec.name) || '';
       var learnRec = learn;
       var hasReal = !!(learnRec && learnRec.stats && learnRec.stats.score > 0);
-      // 同一学员使用同一个下限，避免综合指标与各讲次展示互相矛盾
+      // 综合指标用学员级下限；柱状图按「学员 + 讲次」浮动。
       var accFloor = floorAccuracy ? accFloorFor({ id: rid, name: name }) : null;
-      function floorPct(v) {
-        if (accFloor == null || v == null) return v;
-        return Math.max(v, accFloor);
+      var lastLowBar = null; // 上一根落在 75~80 区间的柱子（真实值或抬高值），避免相邻显示值相同
+      function floorPct(v, f) {
+        if (v == null) return null;
+        var useFloor = f == null ? accFloor : f;
+        if (useFloor == null || v >= useFloor) {
+          var shown = v;
+          // 真实值恰好连续落在 75~80 同一档也轻微错开，避免整排看起来像复制的
+          if (shown >= 75 && shown <= 80 && shown === lastLowBar) {
+            shown = shown >= 80 ? 79 : shown + 1;
+          }
+          if (shown >= 75 && shown <= 80) lastLowBar = shown;
+          return shown;
+        }
+        // 只调整需要抬高的柱子；真实高分（>80）保持原样
+        if (useFloor === lastLowBar) useFloor = useFloor >= 80 ? 75 : useFloor + 1;
+        lastLowBar = useFloor;
+        return useFloor;
       }
       function floorRatio(v) {
         if (accFloor == null || v == null) return v;
@@ -289,13 +311,15 @@
         courses.forEach(function (cn) {
           var l = learnRec.lessons && learnRec.lessons[cn];
           if (!l) return;
+          var accuracy = (+l.quizAnswer || 0) > 0
+            ? Math.round((+l.quizRight || 0) / (+l.quizAnswer) * 1000) / 10
+            : null;
+          var lessonFloor = floorAccuracy ? accFloorFor({ id: rid, name: name }, cn) : null;
           lessons[cn] = {
             effective: !!l.effective,
             attend: !!l.attend,
             // 统一口径：答对 / 作答（与 stats.accuracy 一致）；无作答记录则为空
-            accuracy: floorPct((+l.quizAnswer || 0) > 0
-              ? Math.round((+l.quizRight || 0) / (+l.quizAnswer) * 1000) / 10
-              : null),
+            accuracy: floorPct(accuracy, lessonFloor),
             hwStatus: l.hwStatus || '',
             progress: l.progress || 0,
             minutes: l.durationMin || 0,

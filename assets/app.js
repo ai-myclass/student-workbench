@@ -1371,8 +1371,8 @@
     ctx.arcTo(x, y, x + w, y, r);
     ctx.closePath();
   }
-  /** 导出展示时答题正确率的最低下限（76%~80% 之间，按学员稳定浮动） */
-  function accFloorFor(s) { return SWBShare.accFloorFor(s); }
+  /** 导出展示时答题正确率的最低下限（75%~80% 之间，传讲次时按学员+讲次稳定浮动） */
+  function accFloorFor(s, lesson) { return SWBShare.accFloorFor(s, lesson); }
 
   /** 依据学习数据自动生成教师评语（亲切、鼓励、有温度） */
   function buildTeacherComment(s, courses) { return SWBShare.buildTeacherComment(s, courses, db.autoLib); }
@@ -1674,7 +1674,7 @@
     var parts = ['当前可见讲次：' + visible + ' / ' + total];
     if (sc.showStageSummary === false) parts.push('阶段综合评估已隐藏');
     if (sc.showStageKnowledge === false) parts.push('阶段知识点已隐藏');
-    if (sc.floorAccuracy === true) parts.push('正确率最低按 76%~80% 展示');
+    if (sc.floorAccuracy === true) parts.push('正确率最低按 75%~80% 展示');
     el.textContent = parts.join(' · ');
   }
 

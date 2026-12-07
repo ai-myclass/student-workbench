@@ -96,9 +96,15 @@
   }
 
   /* ---------------- 指标计算 ---------------- */
-  /** 单讲正确率（0~1）：答对 / 作答；无作答记录返回 null。口径与汇总层 stats.accuracy 一致 */
+  /** 单讲正确率（0~1）：优先用数据里的 accuracy 字段（0~100 百分比），再由答对/作答兜底。
+   *  家长端开启「正确率最低展示」后，导出数据里的 accuracy 已被抬高，柱状图必须跟着用，
+   *  否则会出现顶部指标已抬高、单讲柱子仍是原始低分的不一致。 */
   function lessonAccuracy(l) {
     if (!l) return null;
+    if (l.accuracy !== null && l.accuracy !== undefined && l.accuracy !== '') {
+      var a = +l.accuracy;
+      if (!isNaN(a)) return Math.max(0, Math.min(1, a / 100));
+    }
     var ans = +l.quizAnswer || 0;
     if (ans <= 0) return null;
     return (+l.quizRight || 0) / ans;

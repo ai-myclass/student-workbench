@@ -487,7 +487,7 @@
       <div class="scope-ico" data-page-node-id="scopeIco">👀</div>
       <div class="scope-body" data-page-node-id="scopeBody">
         <h3 data-page-node-id="scopeTitle">家长可见范围</h3>
-        <p data-page-node-id="scopeDesc">选择家长在查询端能看到哪些 <strong>讲次（课节数据）</strong>，以及是否展示 <strong>阶段综合评估</strong> 与 <strong>阶段知识点</strong>。配置后点「更新家长查询」即可生效——家长只能查到您勾选的内容。</p>
+        <p data-page-node-id="scopeDesc">选择家长在查询端能看到哪些 <strong>讲次（课节数据）</strong>，是否展示 <strong>阶段综合评估</strong> 与 <strong>阶段知识点</strong>，以及答题正确率是否按最低 76%~80% 展示。配置后点「更新家长查询」即可生效。</p>
         <div class="scope-stat" id="scopeStat" data-page-node-id="scopeStat">当前：全部讲次可见</div>
       </div>
       <button class="btn btn-primary" id="btnOpenScope" data-page-node-id="openScope">设置可见范围</button>
@@ -715,7 +715,7 @@
     <h3 data-page-node-id="scopeModalTitle">👀 家长可见范围</h3>
     <button class="modal-x" id="scopeClose" aria-label="关闭">×</button>
   </div>
-  <p class="modal-tip" data-page-node-id="scopeModalTip">勾选家长可查看的讲次（课节数据）；未勾选的讲次家长端不会显示，阶段综合评估与知识点将仅基于勾选的讲次重新计算。下方两个开关控制「阶段学习数据」是否展示。</p>
+  <p class="modal-tip" data-page-node-id="scopeModalTip">勾选家长可查看的讲次（课节数据）；未勾选的讲次家长端不会显示，阶段综合评估与知识点将仅基于勾选的讲次重新计算。下方开关控制阶段数据是否展示，以及答题正确率是否按最低 76%~80% 展示。</p>
   <div class="scope-section">
     <div class="scope-section-head">
       <span data-page-node-id="scopeLessonHead">课节数据（讲次）</span>
@@ -731,6 +731,7 @@
     <div class="scope-section-head"><span data-page-node-id="scopeStageHead">阶段学习数据</span></div>
     <label class="scope-toggle"><input type="checkbox" id="scopeStageSummary" checked> 展示阶段综合评估（综合分 / 有效听课率 / 答题正确率 / 练习完成率）</label>
     <label class="scope-toggle"><input type="checkbox" id="scopeStageKnowledge" checked> 展示阶段知识点</label>
+    <label class="scope-toggle"><input type="checkbox" id="scopeFloorAccuracy"> 答题正确率最低按 76%~80% 展示（按学员稳定浮动）</label>
   </div>
   <div class="modal-actions">
     <button class="btn btn-primary" id="scopeSave" data-page-node-id="scopeSave">保存可见范围</button>

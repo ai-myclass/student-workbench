@@ -56,9 +56,9 @@
   var currentLesson = null;      // 记录正在编辑的讲次
   var shareState = null;         // 记录分享图上下文（学员 + 讲次列表）
 
-  /** 家长可见范围默认配置：null 表示沿用全部讲次；两个开关默认开启 */
+  /** 家长可见范围默认配置：null 表示沿用全部讲次；两个展示开关默认开启，正确率下限默认关闭 */
   function defaultParentScope() {
-    return { courses: null, showStageSummary: true, showStageKnowledge: true };
+    return { courses: null, showStageSummary: true, showStageKnowledge: true, floorAccuracy: false };
   }
 
   /** 评语库默认模板（按综合得分 0~100 区间）；{name} 会被替换为学员姓名 */
@@ -94,6 +94,7 @@
         if (d.parentScope.courses === undefined) d.parentScope.courses = null;
         if (d.parentScope.showStageSummary === undefined) d.parentScope.showStageSummary = true;
         if (d.parentScope.showStageKnowledge === undefined) d.parentScope.showStageKnowledge = true;
+        if (d.parentScope.floorAccuracy === undefined) d.parentScope.floorAccuracy = false;
       }
       // 先用内置学情表快照补全 db.roster（必须在 refresh 之前，
       // 否则 applyRoster 的档案匹配会用到过期的本机缓存学情表，导致手机号补不上）
@@ -1673,6 +1674,7 @@
     var parts = ['当前可见讲次：' + visible + ' / ' + total];
     if (sc.showStageSummary === false) parts.push('阶段综合评估已隐藏');
     if (sc.showStageKnowledge === false) parts.push('阶段知识点已隐藏');
+    if (sc.floorAccuracy === true) parts.push('正确率最低按 76%~80% 展示');
     el.textContent = parts.join(' · ');
   }
 
@@ -1694,6 +1696,7 @@
     }).join('');
     $('#scopeStageSummary').checked = sc.showStageSummary !== false;
     $('#scopeStageKnowledge').checked = sc.showStageKnowledge !== false;
+    $('#scopeFloorAccuracy').checked = sc.floorAccuracy === true;
     $('#scopeMask').hidden = false; $('#scopeModal').hidden = false;
     document.body.style.overflow = 'hidden';
   }
@@ -1711,11 +1714,13 @@
     db.parentScope = {
       courses: selected,
       showStageSummary: $('#scopeStageSummary').checked,
-      showStageKnowledge: $('#scopeStageKnowledge').checked
+      showStageKnowledge: $('#scopeStageKnowledge').checked,
+      floorAccuracy: $('#scopeFloorAccuracy').checked
     };
     save();
     renderScopeStat();
-    toast('已保存家长可见范围' + (selected ? '（' + picked.length + ' 讲）' : '（全部讲次）'));
+    toast('已保存家长可见范围' + (selected ? '（' + picked.length + ' 讲）' : '（全部讲次）') +
+      (db.parentScope.floorAccuracy ? ' · 正确率下限已开启' : ''));
     closeScope();
   }
 

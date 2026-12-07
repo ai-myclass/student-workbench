@@ -238,6 +238,8 @@
 
     // 阶段知识点：stage 模型（name + lessons[] + points[]），按阶段汇总
     var showStageKnowledge = scope.showStageKnowledge !== false;
+    // 数据展示开关：开启后家长端答题正确率不低于按学员稳定浮动的下限（76%~80%）
+    var floorAccuracy = scope.floorAccuracy === true;
     var stageKnowledge = [];
     if (showStageKnowledge) {
       (work.knowledge || []).forEach(function (stage) {
@@ -271,6 +273,16 @@
       var name = r.name || (learn && learn.name) || (rosterRec && rosterRec.name) || '';
       var learnRec = learn;
       var hasReal = !!(learnRec && learnRec.stats && learnRec.stats.score > 0);
+      // 同一学员使用同一个下限，避免综合指标与各讲次展示互相矛盾
+      var accFloor = floorAccuracy ? accFloorFor({ id: rid, name: name }) : null;
+      function floorPct(v) {
+        if (accFloor == null || v == null) return v;
+        return Math.max(v, accFloor);
+      }
+      function floorRatio(v) {
+        if (accFloor == null || v == null) return v;
+        return Math.max(v, accFloor / 100);
+      }
 
       var lessons = {};
       if (hasReal) {
@@ -281,9 +293,9 @@
             effective: !!l.effective,
             attend: !!l.attend,
             // 统一口径：答对 / 作答（与 stats.accuracy 一致）；无作答记录则为空
-            accuracy: (+l.quizAnswer || 0) > 0
+            accuracy: floorPct((+l.quizAnswer || 0) > 0
               ? Math.round((+l.quizRight || 0) / (+l.quizAnswer) * 1000) / 10
-              : null,
+              : null),
             hwStatus: l.hwStatus || '',
             progress: l.progress || 0,
             minutes: l.durationMin || 0,
@@ -293,12 +305,20 @@
         });
       }
       var st = hasReal ? learnRec.stats : null;
+      // 家长端展示口径：开启下限后，综合正确率与评语中的百分比同步抬高，
+      // 但不改写工作台真实数据（st 本身只读，这里生成展示副本）。
+      var displayAcc = st ? floorRatio(st.accuracy == null ? null : st.accuracy) : null;
+      var displayStats = st ? {
+        score: st.score, listen: st.listen, accuracy: displayAcc,
+        homework: st.homework, progress: st.progress, minutes: st.minutes,
+        quizAnswer: st.quizAnswer, hwAssigned: st.hwAssigned
+      } : null;
       if (hasReal) withData++;
 
       // 阶段知识点与评语：家长端展示用（仅在有真实学习记录时计算评语，知识点对所有学员展示）
       var autoComment = '', customComment = '';
       if (hasReal) {
-        var tmpS = { name: name, id: rid || (learnRec && learnRec.id) || '', stats: st, lessons: lessons };
+        var tmpS = { name: name, id: rid || (learnRec && learnRec.id) || '', stats: displayStats || st, lessons: lessons };
         autoComment = buildTeacherComment(tmpS, courses, accFloorFor, autoLib);
         customComment = resolveCustomComment(tmpS, commentLib, (learnRec && learnRec.customComment) || '');
       }
@@ -310,9 +330,9 @@
         gender: (rosterRec && rosterRec.gender) || r.gender || (learnRec && learnRec.gender) || '',
         school: (rosterRec && rosterRec.school) || (learnRec && learnRec.school) || r.school || '',
         phoneHash: hash,
-        stats: st ? {
-          score: st.score, listen: st.listen, accuracy: st.accuracy,
-          homework: st.homework, progress: st.progress, minutes: st.minutes
+        stats: displayStats ? {
+          score: displayStats.score, listen: displayStats.listen, accuracy: displayStats.accuracy,
+          homework: displayStats.homework, progress: displayStats.progress, minutes: displayStats.minutes
         } : {
           score: null, listen: null, accuracy: null,
           homework: null, progress: null, minutes: null
@@ -333,7 +353,8 @@
       parentScope: {
         courses: courses,
         showStageSummary: scope.showStageSummary !== false,
-        showStageKnowledge: showStageKnowledge
+        showStageKnowledge: showStageKnowledge,
+        floorAccuracy: floorAccuracy
       },
       students: students,
       _meta: {

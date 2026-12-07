@@ -434,9 +434,6 @@
     ctx.fillStyle = '#fff';
     ctx.font = '800 46px "PingFang SC","Microsoft YaHei",sans-serif';
     ctx.fillText('学习情况分享', 188, 100);
-    ctx.font = '500 26px "PingFang SC","Microsoft YaHei",sans-serif';
-    var cls = [s.grade, s.school].filter(Boolean).join(' · ');
-    ctx.fillText((cls || '学员学习档案') + ' · ' + new Date().toLocaleDateString('zh-CN'), 188, 143);
 
     // 学员信息卡
     var cardY = 200;

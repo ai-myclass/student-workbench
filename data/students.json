@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T11:00:34.188Z",
+ "updatedAt": "2026-12-07T12:59:35.996Z",
  "hashAlgo": "fnv1a64",
  "courseSource": "statCourses(正课)·已按家长可见范围筛选",
  "courseCount": 9,
@@ -80,7 +80,7 @@
     "第4讲 第04讲·部落炫舞-循环结构": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 95.17,
      "minutes": 57,
@@ -247,7 +247,7 @@
     "第2讲 第02讲·神庙探险-运动基础": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 98.82,
      "minutes": 59,
@@ -415,7 +415,7 @@
    "stats": {
     "score": 0.9345454545454546,
     "listen": 1,
-    "accuracy": 0.79,
+    "accuracy": 0.7818181818181819,
     "homework": 1,
     "progress": 99.4011111111111,
     "minutes": 540
@@ -424,7 +424,7 @@
     "第1讲 第01讲·化妆舞会-造型切换": {
      "effective": true,
      "attend": false,
-     "accuracy": 79,
+     "accuracy": 76,
      "hwStatus": "已通过",
      "progress": 100,
      "minutes": 61,
@@ -444,7 +444,7 @@
     "第3讲 第03讲·小小音乐家-音乐模块": {
      "effective": true,
      "attend": false,
-     "accuracy": 79,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 97.61,
      "minutes": 60,
@@ -504,7 +504,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 79,
+     "accuracy": 80,
      "hwStatus": "已通过",
      "progress": 100,
      "minutes": 61,
@@ -588,7 +588,7 @@
     }
    ],
    "comment": {
-    "auto": "张嘉铭同学，这一阶段的学习情况老师已经帮你整理好啦。整体表现非常优秀，继续保持这份热情和专注🌟课上有效听课率100%，日常听课完成度高，这个好习惯要继续保持哦👍直播答题正确率79%，大部分题目可以正确作答，不过还要再多注意读题分析哟👀练习完成率100%，课后练习积极完成，把练习落到实处了，好的学习习惯要坚持👍",
+    "auto": "张嘉铭同学，这一阶段的学习情况老师已经帮你整理好啦。整体表现非常优秀，继续保持这份热情和专注🌟课上有效听课率100%，日常听课完成度高，这个好习惯要继续保持哦👍直播答题正确率78%，大部分题目可以正确作答，不过还要再多注意读题分析哟👀练习完成率100%，课后练习积极完成，把练习落到实处了，好的学习习惯要坚持👍",
     "custom": "这一阶段的综合表现非常亮眼，学习主动性强、基础也扎实。继续保持这份专注与热情，你一定会越来越优秀！"
    }
   },
@@ -641,7 +641,7 @@
     "第4讲 第04讲·部落炫舞-循环结构": {
      "effective": true,
      "attend": false,
-     "accuracy": 79,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 99.06,
      "minutes": 59,
@@ -1182,7 +1182,7 @@
     "第2讲 第02讲·神庙探险-运动基础": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 88.27,
      "minutes": 53,
@@ -1252,7 +1252,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 99.73,
      "minutes": 60,
@@ -1546,7 +1546,7 @@
     "第1讲 第01讲·化妆舞会-造型切换": {
      "effective": true,
      "attend": false,
-     "accuracy": 79,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 97.79,
      "minutes": 59,
@@ -1626,7 +1626,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 79,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 99.75,
      "minutes": 61,
@@ -1783,7 +1783,7 @@
     "第6讲 第06讲·海底探险-条件判断": {
      "effective": false,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 76,
      "hwStatus": "未提交",
      "progress": 49.58,
      "minutes": 30,
@@ -1911,7 +1911,7 @@
    "stats": {
     "score": 0.9089285714285715,
     "listen": 1,
-    "accuracy": 0.76,
+    "accuracy": 0.75,
     "homework": 1,
     "progress": 99.41444444444444,
     "minutes": 541
@@ -1930,7 +1930,7 @@
     "第2讲 第02讲·神庙探险-运动基础": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 79,
      "hwStatus": "待订正",
      "progress": 99.2,
      "minutes": 60,
@@ -1940,7 +1940,7 @@
     "第3讲 第03讲·小小音乐家-音乐模块": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 99.49,
      "minutes": 61,
@@ -1950,7 +1950,7 @@
     "第4讲 第04讲·部落炫舞-循环结构": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 98.53,
      "minutes": 59,
@@ -1980,7 +1980,7 @@
     "第7讲 第07讲·机关重重-重复判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 98.74,
      "minutes": 60,
@@ -2000,7 +2000,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 80,
      "hwStatus": "已通过",
      "progress": 99.32,
      "minutes": 60,
@@ -2084,7 +2084,7 @@
     }
    ],
    "comment": {
-    "auto": "廖佳钰同学，这一阶段的学习情况老师已经帮你整理好啦。整体表现非常优秀，继续保持这份热情和专注🌟课上有效听课率100%，日常听课完成度高，这个好习惯要继续保持哦👍直播答题正确率76%，大部分题目可以正确作答，不过还要再多注意读题分析哟👀练习完成率100%，课后练习积极完成，把练习落到实处了，好的学习习惯要坚持👍",
+    "auto": "廖佳钰同学，这一阶段的学习情况老师已经帮你整理好啦。整体表现非常优秀，继续保持这份热情和专注🌟课上有效听课率100%，日常听课完成度高，这个好习惯要继续保持哦👍直播答题正确率75%，大部分题目可以正确作答，不过还要再多注意读题分析哟👀练习完成率100%，课后练习积极完成，把练习落到实处了，好的学习习惯要坚持👍",
     "custom": "这一阶段的综合表现非常亮眼，学习主动性强、基础也扎实。继续保持这份专注与热情，你一定会越来越优秀！"
    }
   },
@@ -2107,7 +2107,7 @@
     "第1讲 第01讲·化妆舞会-造型切换": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 76,
      "hwStatus": "已通过",
      "progress": 99.92,
      "minutes": 61,
@@ -2285,7 +2285,7 @@
    "stats": {
     "score": 0.891468253968254,
     "listen": 0.8888888888888888,
-    "accuracy": 0.79,
+    "accuracy": 0.7678571428571429,
     "homework": 1,
     "progress": 92.67777777777778,
     "minutes": 503
@@ -2294,7 +2294,7 @@
     "第1讲 第01讲·化妆舞会-造型切换": {
      "effective": true,
      "attend": false,
-     "accuracy": 79,
+     "accuracy": 76,
      "hwStatus": "待订正",
      "progress": 99.1,
      "minutes": 60,
@@ -2354,7 +2354,7 @@
     "第7讲 第07讲·机关重重-重复判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 79,
+     "accuracy": 80,
      "hwStatus": "已通过",
      "progress": 92.18,
      "minutes": 56,
@@ -2458,7 +2458,7 @@
     }
    ],
    "comment": {
-    "auto": "余周安同学，这一阶段的学习情况老师已经帮你整理好啦。整体表现非常优秀，继续保持这份热情和专注🌟课上有效听课率89%，主要知识部分都完成听讲，继续保持，能够更加完整听课会更棒👍直播答题正确率79%，大部分题目可以正确作答，不过还要再多注意读题分析哟👀练习完成率100%，课后练习积极完成，把练习落到实处了，好的学习习惯要坚持👍",
+    "auto": "余周安同学，这一阶段的学习情况老师已经帮你整理好啦。整体表现非常优秀，继续保持这份热情和专注🌟课上有效听课率89%，主要知识部分都完成听讲，继续保持，能够更加完整听课会更棒👍直播答题正确率77%，大部分题目可以正确作答，不过还要再多注意读题分析哟👀练习完成率100%，课后练习积极完成，把练习落到实处了，好的学习习惯要坚持👍",
     "custom": "这一阶段的综合表现非常亮眼，学习主动性强、基础也扎实。继续保持这份专注与热情，你一定会越来越优秀！"
    }
   },
@@ -2925,7 +2925,7 @@
     "第8讲 第08讲·北极历险记-游戏设计": {
      "effective": true,
      "attend": false,
-     "accuracy": 79,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 99.75,
      "minutes": 60,
@@ -3249,7 +3249,7 @@
     "第3讲 第03讲·小小音乐家-音乐模块": {
      "effective": false,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 80,
      "hwStatus": "已通过",
      "progress": 64.97,
      "minutes": 40,
@@ -3289,7 +3289,7 @@
     "第7讲 第07讲·机关重重-重复判断": {
      "effective": false,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 77.76,
      "minutes": 47,
@@ -3309,7 +3309,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 80,
      "hwStatus": "已通过",
      "progress": 97.6,
      "minutes": 59,
@@ -3840,7 +3840,7 @@
     "第6讲 第06讲·海底探险-条件判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 89.64,
      "minutes": 54,
@@ -4155,7 +4155,7 @@
    "stats": {
     "score": 0.7746770025839794,
     "listen": 0.7777777777777778,
-    "accuracy": 0.7674418604651163,
+    "accuracy": 0.77,
     "homework": 0.7777777777777778,
     "progress": 99.62428571428573,
     "minutes": 420
@@ -4184,7 +4184,7 @@
     "第3讲 第03讲·小小音乐家-音乐模块": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 99.38,
      "minutes": 61,
@@ -4204,7 +4204,7 @@
     "第5讲 第05讲·密室寻宝-角色互动": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 99.72,
      "minutes": 59,
@@ -4224,7 +4224,7 @@
     "第7讲 第07讲·机关重重-重复判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 99.37,
      "minutes": 60,
@@ -4244,7 +4244,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 99.75,
      "minutes": 61,
@@ -4371,7 +4371,7 @@
     "第3讲 第03讲·小小音乐家-音乐模块": {
      "effective": true,
      "attend": false,
-     "accuracy": 77.8,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 99.17,
      "minutes": 61,
@@ -4431,7 +4431,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 99.73,
      "minutes": 60,
@@ -4568,7 +4568,7 @@
     "第4讲 第04讲·部落炫舞-循环结构": {
      "effective": false,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 75,
      "hwStatus": "待订正",
      "progress": 79.8,
      "minutes": 47,
@@ -4765,7 +4765,7 @@
     "第5讲 第05讲·密室寻宝-角色互动": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 99.97,
      "minutes": 60,
@@ -4952,7 +4952,7 @@
     "第5讲 第05讲·密室寻宝-角色互动": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 99.75,
      "minutes": 59,
@@ -5119,7 +5119,7 @@
     "第3讲 第03讲·小小音乐家-音乐模块": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 80,
      "hwStatus": "已通过",
      "progress": 99.68,
      "minutes": 61,
@@ -5306,7 +5306,7 @@
     "第3讲 第03讲·小小音乐家-音乐模块": {
      "effective": false,
      "attend": false,
-     "accuracy": 79,
+     "accuracy": 76,
      "hwStatus": "未提交",
      "progress": 50.95,
      "minutes": 31,
@@ -5336,7 +5336,7 @@
     "第6讲 第06讲·海底探险-条件判断": {
      "effective": false,
      "attend": false,
-     "accuracy": 79,
+     "accuracy": 75,
      "hwStatus": "未提交",
      "progress": 75.62,
      "minutes": 46,
@@ -5867,7 +5867,7 @@
     "第3讲 第03讲·小小音乐家-音乐模块": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 100,
      "minutes": 62,
@@ -5897,7 +5897,7 @@
     "第6讲 第06讲·海底探险-条件判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 80,
      "hwStatus": "已通过",
      "progress": 88.74,
      "minutes": 54,
@@ -6399,7 +6399,7 @@
    "stats": {
     "score": 0.9015625,
     "listen": 1,
-    "accuracy": 0.76,
+    "accuracy": 0.79,
     "homework": 1,
     "progress": 98.15888888888888,
     "minutes": 531
@@ -6408,7 +6408,7 @@
     "第1讲 第01讲·化妆舞会-造型切换": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 94.98,
      "minutes": 57,
@@ -6418,7 +6418,7 @@
     "第2讲 第02讲·神庙探险-运动基础": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 80,
      "hwStatus": "已通过",
      "progress": 97.88,
      "minutes": 59,
@@ -6428,7 +6428,7 @@
     "第3讲 第03讲·小小音乐家-音乐模块": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 99.57,
      "minutes": 61,
@@ -6438,7 +6438,7 @@
     "第4讲 第04讲·部落炫舞-循环结构": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 80,
      "hwStatus": "已通过",
      "progress": 99.17,
      "minutes": 59,
@@ -6458,7 +6458,7 @@
     "第6讲 第06讲·海底探险-条件判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 98.33,
      "minutes": 59,
@@ -6468,7 +6468,7 @@
     "第7讲 第07讲·机关重重-重复判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 96.47,
      "minutes": 58,
@@ -6478,7 +6478,7 @@
     "第8讲 第08讲·北极历险记-游戏设计": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 98.41,
      "minutes": 59,
@@ -6488,7 +6488,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 99.67,
      "minutes": 60,
@@ -6572,7 +6572,7 @@
     }
    ],
    "comment": {
-    "auto": "玥兮同学，这一阶段的学习情况老师已经帮你整理好啦。整体表现非常优秀，继续保持这份热情和专注🌟课上有效听课率100%，日常听课完成度高，这个好习惯要继续保持哦👍直播答题正确率76%，大部分题目可以正确作答，不过还要再多注意读题分析哟👀练习完成率100%，课后练习积极完成，把练习落到实处了，好的学习习惯要坚持👍",
+    "auto": "玥兮同学，这一阶段的学习情况老师已经帮你整理好啦。整体表现非常优秀，继续保持这份热情和专注🌟课上有效听课率100%，日常听课完成度高，这个好习惯要继续保持哦👍直播答题正确率79%，大部分题目可以正确作答，不过还要再多注意读题分析哟👀练习完成率100%，课后练习积极完成，把练习落到实处了，好的学习习惯要坚持👍",
     "custom": "这一阶段的综合表现非常亮眼，学习主动性强、基础也扎实。继续保持这份专注与热情，你一定会越来越优秀！"
    }
   },
@@ -6852,7 +6852,7 @@
     "第8讲 第08讲·北极历险记-游戏设计": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 80,
      "hwStatus": "已通过",
      "progress": 99.84,
      "minutes": 60,
@@ -6969,7 +6969,7 @@
     "第1讲 第01讲·化妆舞会-造型切换": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 99.13,
      "minutes": 60,
@@ -6999,7 +6999,7 @@
     "第4讲 第04讲·部落炫舞-循环结构": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 99.39,
      "minutes": 59,
@@ -7147,7 +7147,7 @@
    "stats": {
     "score": 0.749122807017544,
     "listen": 0.6666666666666666,
-    "accuracy": 0.78,
+    "accuracy": 0.8,
     "homework": 1,
     "progress": 87.28777777777776,
     "minutes": 473
@@ -7156,7 +7156,7 @@
     "第1讲 第01讲·化妆舞会-造型切换": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 76,
      "hwStatus": "已通过",
      "progress": 91.48,
      "minutes": 55,
@@ -7166,7 +7166,7 @@
     "第2讲 第02讲·神庙探险-运动基础": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 80,
      "hwStatus": "待订正",
      "progress": 99.37,
      "minutes": 60,
@@ -7176,7 +7176,7 @@
     "第3讲 第03讲·小小音乐家-音乐模块": {
      "effective": false,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 72.21,
      "minutes": 44,
@@ -7226,7 +7226,7 @@
     "第8讲 第08讲·北极历险记-游戏设计": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 76,
      "hwStatus": "已通过",
      "progress": 99.81,
      "minutes": 60,
@@ -7236,7 +7236,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 99.81,
      "minutes": 61,
@@ -7320,7 +7320,7 @@
     }
    ],
    "comment": {
-    "auto": "王紫彤同学，这一阶段的学习情况老师已经帮你整理好啦。整体状态不错，再加把劲会更稳，老师看好你💪课上有效听课率67%，说明听课状态有起伏，要保持听课学习节奏，尽量不请假，紧跟老师节奏会更快进步💪直播答题正确率78%，大部分题目可以正确作答，不过还要再多注意读题分析哟👀练习完成率100%，课后练习积极完成，把练习落到实处了，好的学习习惯要坚持👍",
+    "auto": "王紫彤同学，这一阶段的学习情况老师已经帮你整理好啦。整体状态不错，再加把劲会更稳，老师看好你💪课上有效听课率67%，说明听课状态有起伏，要保持听课学习节奏，尽量不请假，紧跟老师节奏会更快进步💪直播答题正确率80%，大部分题目可以正确作答，不过还要再多注意读题分析哟👀练习完成率100%，课后练习积极完成，把练习落到实处了，好的学习习惯要坚持👍",
     "custom": "这一阶段的学习状态很稳，知识点掌握得不错。建议多总结易错点，把基础打得更牢，再往前冲一冲。"
    }
   },
@@ -7343,7 +7343,7 @@
     "第1讲 第01讲·化妆舞会-造型切换": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 76,
      "hwStatus": "已通过",
      "progress": 97.95,
      "minutes": 59,
@@ -7540,7 +7540,7 @@
     "第2讲 第02讲·神庙探险-运动基础": {
      "effective": true,
      "attend": false,
-     "accuracy": 79,
+     "accuracy": 76,
      "hwStatus": "已通过",
      "progress": 98.52,
      "minutes": 59,
@@ -7708,7 +7708,7 @@
    "stats": {
     "score": 0.8163398692810458,
     "listen": 0.7777777777777778,
-    "accuracy": 0.78,
+    "accuracy": 0.79,
     "homework": 1,
     "progress": 88.22888888888889,
     "minutes": 481
@@ -7717,7 +7717,7 @@
     "第1讲 第01讲·化妆舞会-造型切换": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 76,
      "hwStatus": "待订正",
      "progress": 88.45,
      "minutes": 54,
@@ -7727,7 +7727,7 @@
     "第2讲 第02讲·神庙探险-运动基础": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 90.77,
      "minutes": 55,
@@ -7767,7 +7767,7 @@
     "第6讲 第06讲·海底探险-条件判断": {
      "effective": false,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 76,
      "hwStatus": "已通过",
      "progress": 59.88,
      "minutes": 36,
@@ -7777,7 +7777,7 @@
     "第7讲 第07讲·机关重重-重复判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 99.34,
      "minutes": 60,
@@ -7797,7 +7797,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 99.97,
      "minutes": 61,
@@ -7881,7 +7881,7 @@
     }
    ],
    "comment": {
-    "auto": "黄凯峰同学，这一阶段的学习情况老师已经帮你整理好啦。整体状态不错，再加把劲会更稳，老师看好你💪课上有效听课率78%，主要知识部分都完成听讲，继续保持，能够更加完整听课会更棒👍直播答题正确率78%，大部分题目可以正确作答，不过还要再多注意读题分析哟👀练习完成率100%，课后练习积极完成，把练习落到实处了，好的学习习惯要坚持👍",
+    "auto": "黄凯峰同学，这一阶段的学习情况老师已经帮你整理好啦。整体状态不错，再加把劲会更稳，老师看好你💪课上有效听课率78%，主要知识部分都完成听讲，继续保持，能够更加完整听课会更棒👍直播答题正确率79%，大部分题目可以正确作答，不过还要再多注意读题分析哟👀练习完成率100%，课后练习积极完成，把练习落到实处了，好的学习习惯要坚持👍",
     "custom": "这一阶段的学习状态很稳，知识点掌握得不错。建议多总结易错点，把基础打得更牢，再往前冲一冲。"
    }
   },
@@ -7954,7 +7954,7 @@
     "第6讲 第06讲·海底探险-条件判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 99.56,
      "minutes": 60,
@@ -7964,7 +7964,7 @@
     "第7讲 第07讲·机关重重-重复判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 98.91,
      "minutes": 60,
@@ -8121,7 +8121,7 @@
     "第4讲 第04讲·部落炫舞-循环结构": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 97.28,
      "minutes": 58,
@@ -8288,7 +8288,7 @@
     "第2讲 第02讲·神庙探险-运动基础": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 89.48,
      "minutes": 54,
@@ -8672,7 +8672,7 @@
     "第3讲 第03讲·小小音乐家-音乐模块": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 76,
      "hwStatus": "已通过",
      "progress": 99.41,
      "minutes": 61,
@@ -8702,7 +8702,7 @@
     "第6讲 第06讲·海底探险-条件判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 99.81,
      "minutes": 60,
@@ -8712,7 +8712,7 @@
     "第7讲 第07讲·机关重重-重复判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 75,
      "hwStatus": "未提交",
      "progress": 98.99,
      "minutes": 60,
@@ -8732,7 +8732,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 80,
      "hwStatus": "未提交",
      "progress": 99.7,
      "minutes": 60,
@@ -8839,7 +8839,7 @@
     "第1讲 第01讲·化妆舞会-造型切换": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 100,
      "minutes": 61,
@@ -9204,7 +9204,7 @@
    "stats": {
     "score": 0.7994949494949496,
     "listen": 0.8888888888888888,
-    "accuracy": 0.8,
+    "accuracy": 0.77,
     "homework": 0.8888888888888888,
     "progress": 95.01888888888888,
     "minutes": 515
@@ -9243,7 +9243,7 @@
     "第4讲 第04讲·部落炫舞-循环结构": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 93.04,
      "minutes": 55,
@@ -9253,7 +9253,7 @@
     "第5讲 第05讲·密室寻宝-角色互动": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 99.72,
      "minutes": 59,
@@ -9263,7 +9263,7 @@
     "第6讲 第06讲·海底探险-条件判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 76,
      "hwStatus": "已通过",
      "progress": 99.89,
      "minutes": 60,
@@ -9273,7 +9273,7 @@
     "第7讲 第07讲·机关重重-重复判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 77,
      "hwStatus": "待订正",
      "progress": 99.34,
      "minutes": 60,
@@ -9293,7 +9293,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 78,
      "hwStatus": "未提交",
      "progress": 90.65,
      "minutes": 55,
@@ -9377,7 +9377,7 @@
     }
    ],
    "comment": {
-    "auto": "王一航同学，这一阶段的学习情况老师已经帮你整理好啦。整体状态不错，再加把劲会更稳，老师看好你💪课上有效听课率89%，主要知识部分都完成听讲，继续保持，能够更加完整听课会更棒👍直播答题正确率80%，大部分题目可以正确作答，不过还要再多注意读题分析哟👀练习完成率89%，大部分作业都能及时完成，不过最好课后及时提交，记得尽量别拖欠👍",
+    "auto": "王一航同学，这一阶段的学习情况老师已经帮你整理好啦。整体状态不错，再加把劲会更稳，老师看好你💪课上有效听课率89%，主要知识部分都完成听讲，继续保持，能够更加完整听课会更棒👍直播答题正确率77%，大部分题目可以正确作答，不过还要再多注意读题分析哟👀练习完成率89%，大部分作业都能及时完成，不过最好课后及时提交，记得尽量别拖欠👍",
     "custom": "这一阶段的学习状态很稳，知识点掌握得不错。建议多总结易错点，把基础打得更牢，再往前冲一冲。"
    }
   },
@@ -9410,7 +9410,7 @@
     "第2讲 第02讲·神庙探险-运动基础": {
      "effective": true,
      "attend": false,
-     "accuracy": 79,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 99.45,
      "minutes": 60,
@@ -9637,7 +9637,7 @@
     "第6讲 第06讲·海底探险-条件判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 100,
      "minutes": 60,
@@ -10011,7 +10011,7 @@
     "第6讲 第06讲·海底探险-条件判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 79,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 100,
      "minutes": 60,
@@ -10158,7 +10158,7 @@
     "第2讲 第02讲·神庙探险-运动基础": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 97.83,
      "minutes": 59,
@@ -10198,7 +10198,7 @@
     "第6讲 第06讲·海底探险-条件判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 100,
      "minutes": 60,
@@ -10228,7 +10228,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 98.91,
      "minutes": 60,
@@ -10375,7 +10375,7 @@
     "第5讲 第05讲·密室寻宝-角色互动": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 96.65,
      "minutes": 58,
@@ -10739,7 +10739,7 @@
     "第4讲 第04讲·部落炫舞-循环结构": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 76,
      "hwStatus": "已通过",
      "progress": 96.14,
      "minutes": 57,
@@ -10789,7 +10789,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 99.92,
      "minutes": 61,
@@ -10926,7 +10926,7 @@
     "第4讲 第04讲·部落炫舞-循环结构": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 99,
      "minutes": 59,
@@ -11537,7 +11537,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 99.7,
      "minutes": 60,
@@ -11911,7 +11911,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 100,
      "minutes": 61,
@@ -12002,7 +12002,7 @@
   {
    "name": "金承荣俊",
    "id": "7266101729",
-   "grade": "五年级",
+   "grade": "一年级",
    "gender": "男",
    "school": "-",
    "phoneHash": "371554ac2fb2c5d1",
@@ -12245,7 +12245,7 @@
     "第5讲 第05讲·密室寻宝-角色互动": {
      "effective": true,
      "attend": false,
-     "accuracy": 79,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 99.81,
      "minutes": 60,
@@ -12442,7 +12442,7 @@
     "第6讲 第06讲·海底探险-条件判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 99.56,
      "minutes": 59,
@@ -12570,7 +12570,7 @@
    "stats": {
     "score": 0.9186440677966102,
     "listen": 1,
-    "accuracy": 0.78,
+    "accuracy": 0.8,
     "homework": 1,
     "progress": 98.57666666666665,
     "minutes": 536
@@ -12579,7 +12579,7 @@
     "第1讲 第01讲·化妆舞会-造型切换": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 80,
      "hwStatus": "已通过",
      "progress": 99.48,
      "minutes": 60,
@@ -12599,7 +12599,7 @@
     "第3讲 第03讲·小小音乐家-音乐模块": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 99.57,
      "minutes": 61,
@@ -12609,7 +12609,7 @@
     "第4讲 第04讲·部落炫舞-循环结构": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 76,
      "hwStatus": "已通过",
      "progress": 99,
      "minutes": 59,
@@ -12619,7 +12619,7 @@
     "第5讲 第05讲·密室寻宝-角色互动": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 99.89,
      "minutes": 60,
@@ -12629,7 +12629,7 @@
     "第6讲 第06讲·海底探险-条件判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 100,
      "minutes": 60,
@@ -12743,7 +12743,7 @@
     }
    ],
    "comment": {
-    "auto": "雅南同学，这一阶段的学习情况老师已经帮你整理好啦。整体表现非常优秀，继续保持这份热情和专注🌟课上有效听课率100%，日常听课完成度高，这个好习惯要继续保持哦👍直播答题正确率78%，大部分题目可以正确作答，不过还要再多注意读题分析哟👀练习完成率100%，课后练习积极完成，把练习落到实处了，好的学习习惯要坚持👍",
+    "auto": "雅南同学，这一阶段的学习情况老师已经帮你整理好啦。整体表现非常优秀，继续保持这份热情和专注🌟课上有效听课率100%，日常听课完成度高，这个好习惯要继续保持哦👍直播答题正确率80%，大部分题目可以正确作答，不过还要再多注意读题分析哟👀练习完成率100%，课后练习积极完成，把练习落到实处了，好的学习习惯要坚持👍",
     "custom": "这一阶段的综合表现非常亮眼，学习主动性强、基础也扎实。继续保持这份专注与热情，你一定会越来越优秀！"
    }
   },
@@ -12757,7 +12757,7 @@
    "stats": {
     "score": 0.6930555555555556,
     "listen": 0.4444444444444444,
-    "accuracy": 0.77,
+    "accuracy": 0.78,
     "homework": 1,
     "progress": 69.11222222222221,
     "minutes": 375
@@ -12776,7 +12776,7 @@
     "第2讲 第02讲·神庙探险-运动基础": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 80,
      "hwStatus": "待订正",
      "progress": 91.26,
      "minutes": 55,
@@ -12786,7 +12786,7 @@
     "第3讲 第03讲·小小音乐家-音乐模块": {
      "effective": false,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 78,
      "hwStatus": "待订正",
      "progress": 52.13,
      "minutes": 32,
@@ -12826,7 +12826,7 @@
     "第7讲 第07讲·机关重重-重复判断": {
      "effective": false,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 78,
      "hwStatus": "待订正",
      "progress": 48.97,
      "minutes": 29,
@@ -12836,7 +12836,7 @@
     "第8讲 第08讲·北极历险记-游戏设计": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 76,
      "hwStatus": "待订正",
      "progress": 87.48,
      "minutes": 53,
@@ -12846,7 +12846,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 75,
      "hwStatus": "待订正",
      "progress": 99.97,
      "minutes": 61,
@@ -12930,7 +12930,7 @@
     }
    ],
    "comment": {
-    "auto": "许愿同学，这一阶段的学习情况老师已经帮你整理好啦。整体还有提升空间，老师陪你一起把薄弱点逐个补上💪课上有效听课率44%，说明听课状态有起伏，要保持听课学习节奏，尽量不请假，紧跟老师节奏会更快进步💪直播答题正确率77%，大部分题目可以正确作答，不过还要再多注意读题分析哟👀练习完成率100%，课后练习积极完成，把练习落到实处了，好的学习习惯要坚持👍",
+    "auto": "许愿同学，这一阶段的学习情况老师已经帮你整理好啦。整体还有提升空间，老师陪你一起把薄弱点逐个补上💪课上有效听课率44%，说明听课状态有起伏，要保持听课学习节奏，尽量不请假，紧跟老师节奏会更快进步💪直播答题正确率78%，大部分题目可以正确作答，不过还要再多注意读题分析哟👀练习完成率100%，课后练习积极完成，把练习落到实处了，好的学习习惯要坚持👍",
     "custom": "这一阶段还有不少进步空间，遇到卡壳的地方及时找老师，我们一起把薄弱点逐个补上来。"
    }
   },
@@ -13544,7 +13544,7 @@
     "第4讲 第04讲·部落炫舞-循环结构": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 99,
      "minutes": 59,
@@ -13564,7 +13564,7 @@
     "第6讲 第06讲·海底探险-条件判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 76,
      "hwStatus": "已通过",
      "progress": 100,
      "minutes": 60,
@@ -13594,7 +13594,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 100,
      "minutes": 61,
@@ -13692,7 +13692,7 @@
    "stats": {
     "score": 0.8500000000000001,
     "listen": 1,
-    "accuracy": 0.76,
+    "accuracy": 0.78,
     "homework": 1,
     "progress": 98.97666666666667,
     "minutes": 538
@@ -13701,7 +13701,7 @@
     "第1讲 第01讲·化妆舞会-造型切换": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 80,
      "hwStatus": "已通过",
      "progress": 98.94,
      "minutes": 60,
@@ -13731,7 +13731,7 @@
     "第4讲 第04讲·部落炫舞-循环结构": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 99.17,
      "minutes": 59,
@@ -13741,7 +13741,7 @@
     "第5讲 第05讲·密室寻宝-角色互动": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 99.81,
      "minutes": 60,
@@ -13751,7 +13751,7 @@
     "第6讲 第06讲·海底探险-条件判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 100,
      "minutes": 60,
@@ -13771,7 +13771,7 @@
     "第8讲 第08讲·北极历险记-游戏设计": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 99.34,
      "minutes": 60,
@@ -13781,7 +13781,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 99.92,
      "minutes": 61,
@@ -13865,7 +13865,7 @@
     }
    ],
    "comment": {
-    "auto": "张学瑞同学，这一阶段的学习情况老师已经帮你整理好啦。整体表现非常优秀，继续保持这份热情和专注🌟课上有效听课率100%，日常听课完成度高，这个好习惯要继续保持哦👍直播答题正确率76%，大部分题目可以正确作答，不过还要再多注意读题分析哟👀练习完成率100%，课后练习积极完成，把练习落到实处了，好的学习习惯要坚持👍",
+    "auto": "张学瑞同学，这一阶段的学习情况老师已经帮你整理好啦。整体表现非常优秀，继续保持这份热情和专注🌟课上有效听课率100%，日常听课完成度高，这个好习惯要继续保持哦👍直播答题正确率78%，大部分题目可以正确作答，不过还要再多注意读题分析哟👀练习完成率100%，课后练习积极完成，把练习落到实处了，好的学习习惯要坚持👍",
     "custom": "这一阶段的综合表现非常亮眼，学习主动性强、基础也扎实。继续保持这份专注与热情，你一定会越来越优秀！"
    }
   },
@@ -14342,7 +14342,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 84.96,
      "minutes": 51,
@@ -14636,7 +14636,7 @@
     "第1讲 第01讲·化妆舞会-造型切换": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 84.74,
      "minutes": 51,
@@ -14646,7 +14646,7 @@
     "第2讲 第02讲·神庙探险-运动基础": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 96.24,
      "minutes": 58,
@@ -14706,7 +14706,7 @@
     "第8讲 第08讲·北极历险记-游戏设计": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 99.42,
      "minutes": 60,
@@ -15227,7 +15227,7 @@
     "第4讲 第04讲·部落炫舞-循环结构": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 80,
      "hwStatus": "已通过",
      "progress": 98.92,
      "minutes": 59,
@@ -15277,7 +15277,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 76,
      "hwStatus": "已通过",
      "progress": 99.97,
      "minutes": 61,
@@ -15394,7 +15394,7 @@
     "第2讲 第02讲·神庙探险-运动基础": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 100,
      "minutes": 60,
@@ -15798,7 +15798,7 @@
     "第5讲 第05讲·密室寻宝-角色互动": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 97.31,
      "minutes": 58,
@@ -15995,7 +15995,7 @@
     "第6讲 第06讲·海底探险-条件判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 79,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 88.96,
      "minutes": 53,
@@ -16182,7 +16182,7 @@
     "第6讲 第06讲·海底探险-条件判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 95.59,
      "minutes": 57,
@@ -16526,7 +16526,7 @@
     "第3讲 第03讲·小小音乐家-音乐模块": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 99.6,
      "minutes": 61,
@@ -16586,7 +16586,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 100,
      "minutes": 61,
@@ -16713,7 +16713,7 @@
     "第3讲 第03讲·小小音乐家-音乐模块": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 99.54,
      "minutes": 61,
@@ -17137,7 +17137,7 @@
     "第8讲 第08讲·北极历险记-游戏设计": {
      "effective": true,
      "attend": false,
-     "accuracy": 79,
+     "accuracy": 80,
      "hwStatus": "已通过",
      "progress": 99.92,
      "minutes": 60,
@@ -17147,7 +17147,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 79,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 100,
      "minutes": 61,
@@ -17254,7 +17254,7 @@
     "第1讲 第01讲·化妆舞会-造型切换": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 90.55,
      "minutes": 55,
@@ -17274,7 +17274,7 @@
     "第3讲 第03讲·小小音乐家-音乐模块": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 99.65,
      "minutes": 61,
@@ -17284,7 +17284,7 @@
     "第4讲 第04讲·部落炫舞-循环结构": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 99.03,
      "minutes": 59,
@@ -17314,7 +17314,7 @@
     "第7讲 第07讲·机关重重-重复判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 76,
      "hwStatus": "已通过",
      "progress": 99.23,
      "minutes": 60,
@@ -17815,7 +17815,7 @@
     "第1讲 第01讲·化妆舞会-造型切换": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 98.39,
      "minutes": 60,
@@ -18042,7 +18042,7 @@
     "第5讲 第05讲·密室寻宝-角色互动": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 76,
      "hwStatus": "已通过",
      "progress": 84.23,
      "minutes": 50,
@@ -18082,7 +18082,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 80,
      "hwStatus": "已通过",
      "progress": 99.92,
      "minutes": 61,
@@ -18436,7 +18436,7 @@
     "第7讲 第07讲·机关重重-重复判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 99.07,
      "minutes": 60,
@@ -18456,7 +18456,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 99.65,
      "minutes": 60,
@@ -18563,7 +18563,7 @@
     "第1讲 第01讲·化妆舞会-造型切换": {
      "effective": false,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 58.89,
      "minutes": 35,
@@ -18947,7 +18947,7 @@
     "第2讲 第02讲·神庙探险-运动基础": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 99.53,
      "minutes": 60,
@@ -18967,7 +18967,7 @@
     "第4讲 第04讲·部落炫舞-循环结构": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 75,
      "hwStatus": "待订正",
      "progress": 95.56,
      "minutes": 57,
@@ -18997,7 +18997,7 @@
     "第7讲 第07讲·机关重重-重复判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 97.73,
      "minutes": 59,
@@ -19017,7 +19017,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 76,
      "hwStatus": "待订正",
      "progress": 83.51,
      "minutes": 51,
@@ -19134,7 +19134,7 @@
     "第2讲 第02讲·神庙探险-运动基础": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 99.51,
      "minutes": 60,
@@ -19174,7 +19174,7 @@
     "第6讲 第06讲·海底探险-条件判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 78,
      "hwStatus": "未提交",
      "progress": 100,
      "minutes": 60,
@@ -19371,7 +19371,7 @@
     "第7讲 第07讲·机关重重-重复判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 94.2,
      "minutes": 57,
@@ -19391,7 +19391,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": false,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 60.86,
      "minutes": 37,
@@ -19508,7 +19508,7 @@
     "第2讲 第02讲·神庙探险-运动基础": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 76,
      "hwStatus": "已通过",
      "progress": 94.78,
      "minutes": 57,
@@ -19892,7 +19892,7 @@
     "第3讲 第03讲·小小音乐家-音乐模块": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 76,
      "hwStatus": "已通过",
      "progress": 99.62,
      "minutes": 61,
@@ -19922,7 +19922,7 @@
     "第6讲 第06讲·海底探险-条件判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 100,
      "minutes": 60,
@@ -20483,7 +20483,7 @@
     "第6讲 第06讲·海底探险-条件判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 100,
      "minutes": 60,
@@ -20513,7 +20513,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 99.02,
      "minutes": 60,
@@ -20700,7 +20700,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 80,
      "hwStatus": "已通过",
      "progress": 100,
      "minutes": 61,
@@ -20807,7 +20807,7 @@
     "第1讲 第01讲·化妆舞会-造型切换": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 99.04,
      "minutes": 60,
@@ -21555,7 +21555,7 @@
     "第1讲 第01讲·化妆舞会-造型切换": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 80,
      "hwStatus": "已通过",
      "progress": 100,
      "minutes": 61,
@@ -21575,7 +21575,7 @@
     "第3讲 第03讲·小小音乐家-音乐模块": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 76,
      "hwStatus": "已通过",
      "progress": 99.65,
      "minutes": 61,
@@ -21585,7 +21585,7 @@
     "第4讲 第04讲·部落炫舞-循环结构": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 96.73,
      "minutes": 58,
@@ -21605,7 +21605,7 @@
     "第6讲 第06讲·海底探险-条件判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 80,
      "hwStatus": "已通过",
      "progress": 100,
      "minutes": 61,
@@ -21635,7 +21635,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 99.92,
      "minutes": 61,
@@ -21762,7 +21762,7 @@
     "第3讲 第03讲·小小音乐家-音乐模块": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 99.52,
      "minutes": 61,
@@ -21782,7 +21782,7 @@
     "第5讲 第05讲·密室寻宝-角色互动": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 99.81,
      "minutes": 60,
@@ -21802,7 +21802,7 @@
     "第7讲 第07讲·机关重重-重复判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 99.43,
      "minutes": 60,
@@ -21812,7 +21812,7 @@
     "第8讲 第08讲·北极历险记-游戏设计": {
      "effective": false,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 78,
      "hwStatus": "未提交",
      "progress": 47.44,
      "minutes": 28,
@@ -22500,7 +22500,7 @@
     "第2讲 第02讲·神庙探险-运动基础": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 99.42,
      "minutes": 60,
@@ -22757,7 +22757,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 80,
      "hwStatus": "已通过",
      "progress": 99.65,
      "minutes": 60,
@@ -23819,7 +23819,7 @@
     "第3讲 第03讲·小小音乐家-音乐模块": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 99.46,
      "minutes": 61,
@@ -23859,7 +23859,7 @@
     "第7讲 第07讲·机关重重-重复判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 76,
      "hwStatus": "已通过",
      "progress": 99.02,
      "minutes": 60,
@@ -23977,7 +23977,7 @@
    "stats": {
     "score": 0.9196428571428572,
     "listen": 1,
-    "accuracy": 0.8,
+    "accuracy": 0.77,
     "homework": 1,
     "progress": 98.79777777777777,
     "minutes": 537
@@ -23986,7 +23986,7 @@
     "第1讲 第01讲·化妆舞会-造型切换": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 98.77,
      "minutes": 60,
@@ -23996,7 +23996,7 @@
     "第2讲 第02讲·神庙探险-运动基础": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 77,
      "hwStatus": "待订正",
      "progress": 97.01,
      "minutes": 58,
@@ -24006,7 +24006,7 @@
     "第3讲 第03讲·小小音乐家-音乐模块": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 99.49,
      "minutes": 61,
@@ -24036,7 +24036,7 @@
     "第6讲 第06讲·海底探险-条件判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 98.82,
      "minutes": 60,
@@ -24066,7 +24066,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 99.89,
      "minutes": 61,
@@ -24150,7 +24150,7 @@
     }
    ],
    "comment": {
-    "auto": "陈俊宇同学，这一阶段的学习情况老师已经帮你整理好啦。整体表现非常优秀，继续保持这份热情和专注🌟课上有效听课率100%，日常听课完成度高，这个好习惯要继续保持哦👍直播答题正确率80%，大部分题目可以正确作答，不过还要再多注意读题分析哟👀练习完成率100%，课后练习积极完成，把练习落到实处了，好的学习习惯要坚持👍",
+    "auto": "陈俊宇同学，这一阶段的学习情况老师已经帮你整理好啦。整体表现非常优秀，继续保持这份热情和专注🌟课上有效听课率100%，日常听课完成度高，这个好习惯要继续保持哦👍直播答题正确率77%，大部分题目可以正确作答，不过还要再多注意读题分析哟👀练习完成率100%，课后练习积极完成，把练习落到实处了，好的学习习惯要坚持👍",
     "custom": "这一阶段的综合表现非常亮眼，学习主动性强、基础也扎实。继续保持这份专注与热情，你一定会越来越优秀！"
    }
   },
@@ -24173,7 +24173,7 @@
     "第1讲 第01讲·化妆舞会-造型切换": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 99.84,
      "minutes": 60,
@@ -24430,7 +24430,7 @@
     "第8讲 第08讲·北极历险记-游戏设计": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 99.78,
      "minutes": 60,
@@ -24971,7 +24971,7 @@
     "第6讲 第06讲·海底探险-条件判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 99.97,
      "minutes": 60,
@@ -25128,7 +25128,7 @@
     "第3讲 第03讲·小小音乐家-音乐模块": {
      "effective": true,
      "attend": false,
-     "accuracy": 79,
+     "accuracy": 80,
      "hwStatus": "已通过",
      "progress": 99.36,
      "minutes": 61,
@@ -25719,7 +25719,7 @@
     "第6讲 第06讲·海底探险-条件判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 79,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 97.87,
      "minutes": 59,
@@ -25886,7 +25886,7 @@
     "第4讲 第04讲·部落炫舞-循环结构": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 97.03,
      "minutes": 58,
@@ -26250,7 +26250,7 @@
     "第3讲 第03讲·小小音乐家-音乐模块": {
      "effective": true,
      "attend": false,
-     "accuracy": 77.8,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 99.46,
      "minutes": 61,
@@ -26270,7 +26270,7 @@
     "第5讲 第05讲·密室寻宝-角色互动": {
      "effective": true,
      "attend": false,
-     "accuracy": 76,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 99.72,
      "minutes": 59,
@@ -26437,7 +26437,7 @@
     "第3讲 第03讲·小小音乐家-音乐模块": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 88.43,
      "minutes": 54,
@@ -26801,7 +26801,7 @@
     "第2讲 第02讲·神庙探险-运动基础": {
      "effective": true,
      "attend": false,
-     "accuracy": 79,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 99.4,
      "minutes": 60,
@@ -26831,7 +26831,7 @@
     "第5讲 第05讲·密室寻宝-角色互动": {
      "effective": true,
      "attend": false,
-     "accuracy": 79,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 99.83,
      "minutes": 60,
@@ -27008,7 +27008,7 @@
     "第4讲 第04讲·部落炫舞-循环结构": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 94.73,
      "minutes": 56,
@@ -27746,7 +27746,7 @@
     "第3讲 第03讲·小小音乐家-音乐模块": {
      "effective": true,
      "attend": false,
-     "accuracy": 77.8,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 99.46,
      "minutes": 61,
@@ -27756,7 +27756,7 @@
     "第4讲 第04讲·部落炫舞-循环结构": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 80,
      "hwStatus": "已通过",
      "progress": 99.45,
      "minutes": 59,
@@ -28524,7 +28524,7 @@
     "第6讲 第06讲·海底探险-条件判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 99.95,
      "minutes": 60,
@@ -28671,7 +28671,7 @@
     "第2讲 第02讲·神庙探险-运动基础": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 99.26,
      "minutes": 60,
@@ -28681,7 +28681,7 @@
     "第3讲 第03讲·小小音乐家-音乐模块": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 80,
      "hwStatus": "已通过",
      "progress": 99.49,
      "minutes": 61,
@@ -28691,7 +28691,7 @@
     "第4讲 第04讲·部落炫舞-循环结构": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 99.58,
      "minutes": 59,
@@ -29055,7 +29055,7 @@
     "第3讲 第03讲·小小音乐家-音乐模块": {
      "effective": true,
      "attend": false,
-     "accuracy": 79,
+     "accuracy": 77.8,
      "hwStatus": "已通过",
      "progress": 99.54,
      "minutes": 61,
@@ -29115,7 +29115,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 79,
+     "accuracy": 78,
      "hwStatus": "待订正",
      "progress": 99.78,
      "minutes": 61,
@@ -29262,7 +29262,7 @@
     "第5讲 第05讲·密室寻宝-角色互动": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 92.49,
      "minutes": 55,
@@ -29272,7 +29272,7 @@
     "第6讲 第06讲·海底探险-条件判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 99.97,
      "minutes": 60,
@@ -29302,7 +29302,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 78,
      "hwStatus": "未提交",
      "progress": 84.46,
      "minutes": 51,
@@ -29606,7 +29606,7 @@
     "第2讲 第02讲·神庙探险-运动基础": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 99.26,
      "minutes": 60,
@@ -29843,7 +29843,7 @@
     "第7讲 第07讲·机关重重-重复判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 80,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 93.19,
      "minutes": 56,
@@ -30187,7 +30187,7 @@
     "第4讲 第04讲·部落炫舞-循环结构": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 78,
      "hwStatus": "已通过",
      "progress": 99.42,
      "minutes": 59,
@@ -30227,7 +30227,7 @@
     "第8讲 第08讲·北极历险记-游戏设计": {
      "effective": true,
      "attend": false,
-     "accuracy": 77,
+     "accuracy": 80,
      "hwStatus": "已通过",
      "progress": 99.81,
      "minutes": 60,
@@ -30905,7 +30905,7 @@
     "第1讲 第01讲·化妆舞会-造型切换": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 77,
      "hwStatus": "已通过",
      "progress": 99.29,
      "minutes": 60,
@@ -30985,7 +30985,7 @@
     "第9讲 第09讲·飞船智能升级-广播": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 79,
      "hwStatus": "已通过",
      "progress": 99.7,
      "minutes": 60,
@@ -31329,7 +31329,7 @@
     "第6讲 第06讲·海底探险-条件判断": {
      "effective": true,
      "attend": false,
-     "accuracy": 78,
+     "accuracy": 75,
      "hwStatus": "已通过",
      "progress": 99.97,
      "minutes": 60,

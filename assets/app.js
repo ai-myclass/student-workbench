@@ -2344,6 +2344,37 @@
       if (r.status === 404) return null;
       if (!r.ok) return r.json().then(function (j) { throw new Error(j.message || ('HTTP ' + r.status)); });
       return r.json();
+    }).then(function (meta) {
+      // GitHub Contents API 对 >1MB 文件只返回元数据（encoding:'none'、content 为空）。
+      // teacher-db.json 已超 1MB，若不处理会让「从云端加载数据」误判为"云端还没有备份"，
+      // 导致本机缓存永远刷不到新数据。优先用 download_url（raw 文本，快），失败再回落 Git Blob API。
+      if (meta && !meta.content && (meta.download_url || meta.git_url)) {
+        var asBase64 = function (text) {
+          meta._rawText = text;   // 原始文本，避免大文件再做 base64 往返
+          meta.content = btoa(unescape(encodeURIComponent(text)));
+          meta.encoding = 'base64';
+          return meta;
+        };
+        var viaBlob = function () {
+          if (!meta.git_url) throw new Error('文件过大且无法读取内容');
+          return fetch(meta.git_url, { headers: ghHeaders(token) }).then(function (r) {
+            if (!r.ok) return r.json().then(function (j) { throw new Error(j.message || ('HTTP ' + r.status)); });
+            return r.json();
+          }).then(function (blob) {
+            meta.content = blob.content;
+            meta.encoding = blob.encoding || 'base64';
+            return meta;
+          });
+        };
+        if (meta.download_url) {
+          return fetch(meta.download_url).then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.text();
+          }).then(asBase64).catch(viaBlob);
+        }
+        return viaBlob();
+      }
+      return meta;
     });
   }
   /** 写入/更新仓库文件，自动带上 sha（更新需要） */
@@ -2398,7 +2429,7 @@
   function loadCloudDB(token) {
     return ghGetFile(GH_DB_FILE, token).then(function (meta) {
       if (!meta || !meta.content) return null;
-      var json = decodeB64(meta.content);
+      var json = meta._rawText || decodeB64(meta.content);
       var d = JSON.parse(json);
       SWB.refresh(d);
       overlayRosterPhones(d);   // 还原学情表完整手机号，与 build 口径一致
@@ -2626,7 +2657,7 @@
       }
       var json;
       try {
-        json = JSON.parse(decodeURIComponent(escape(atob(meta.content))));
+        json = JSON.parse(meta._rawText || decodeURIComponent(escape(atob(meta.content))));
       } catch (e) { toast('云端数据解析失败'); return; }
 
       if (!silent && (db.students.length || hasRoster())) {

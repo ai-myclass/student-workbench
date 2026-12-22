@@ -899,6 +899,28 @@ main{position:relative;z-index:1;max-width:1280px;margin:24px auto 80px;padding:
 .cmt-preview b{color:var(--primary);}
 .cmt-actions{display:flex;justify-content:flex-end;margin-top:10px;}
 
+/* 学员详情：分享图展示课节勾选 */
+.share-course-card{margin-bottom:18px;}
+.share-course-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;
+  max-height:210px;overflow-y:auto;padding:2px 2px 4px;
+}
+.share-course-item{
+  display:flex;align-items:center;gap:7px;padding:8px 10px;border:1.5px solid var(--line);
+  border-radius:10px;background:rgba(255,255,255,.7);font-size:13px;font-weight:600;
+  color:var(--text-2);cursor:pointer;transition:border .15s,background .15s;user-select:none;
+}
+.share-course-item:hover{border-color:var(--primary);}
+.share-course-item:has(input:checked){border-color:var(--primary);background:var(--primary-soft);color:var(--primary);}
+.share-course-item input{accent-color:var(--primary);width:15px;height:15px;margin:0;flex:none;cursor:pointer;}
+.share-course-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);
+}
+.share-course-count{font-size:12.5px;color:var(--text-3);font-weight:600;}
+.share-course-btns{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.share-course-btns .mini-btn{padding:5px 10px;font-size:12px;}
+
 /* ── AI 插画与空状态 ── */
 .hero-illust{width:150px;height:auto;flex:none;margin-left:auto;align-self:flex-end;background:rgba(255,255,255,.6);border-radius:24px;padding:8px;border:1.5px solid var(--glass-brd);box-shadow:var(--shadow-sm);animation:bobble 5s ease-in-out infinite;}
 .empty-state-block{text-align:center;padding:36px 0;color:var(--text-3);animation:fadeInUp .45s ease both;}

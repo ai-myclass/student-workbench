@@ -362,7 +362,9 @@ function showResult(s) {
     tipMsg.textContent = '长按图片即可保存到相册 · 数据由辅导老师定期更新';
     // 家长可见范围：老师在工作台勾选的讲次与阶段数据开关（缺省全部展示）
     var scope = DATA.parentScope || {};
-    var courses = DATA.courses || [];
+    // 老师可在学员详情里为该学员单独勾选分享图展示的课节；导出时已按勾选过滤，
+    // 未勾选则沿用全班可见课节。这里优先取学员级课节列表，回退全班列表。
+    var courses = (s.courses && s.courses.length) ? s.courses : (DATA.courses || []);
     // 与工作台导出口径一致：默认展示 有效听课率 / 答题正确率 / 练习完成率
     // 课节数据（讲次）仅展示老师勾选的部分；阶段综合评估 / 阶段知识点按开关控制
     SWBShare.draw(canvas, s, courses, {

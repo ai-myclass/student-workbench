@@ -280,7 +280,20 @@
 
       var name = r.name || (learn && learn.name) || (rosterRec && rosterRec.name) || '';
       var learnRec = learn;
-      var hasReal = !!(learnRec && learnRec.stats && learnRec.stats.score > 0);
+      // 学员专属分享图课节：老师在该学员详情里勾选的课节优先于「家长可见范围」的全局口径，
+      // 这样可以为个别进度更快的学员单独展示更多讲次。未勾选（null / 空）时沿用全班可见课节。
+      var stuCourses = courses;
+      var own = learnRec && learnRec.shareCourses;
+      if (Array.isArray(own) && own.length) {
+        var ownSet = {};
+        own.forEach(function (c) { ownSet[c] = true; });
+        var universe = (work.statCourses && work.statCourses.length) ? work.statCourses : courses;
+        var hit = universe.filter(function (c) { return ownSet[c]; });
+        if (hit.length) stuCourses = hit;
+      }
+      // 按学员实际展示课节重算统计，保证顶部综合指标与柱状图口径一致
+      var baseStats = learnRec ? SWB.studentStats(work, learnRec, stuCourses) : null;
+      var hasReal = !!(baseStats && baseStats.score > 0);
       // 综合指标用学员级下限；柱状图按「学员 + 讲次」浮动。
       var accFloor = floorAccuracy ? accFloorFor({ id: rid, name: name }) : null;
       var lastLowBar = null; // 上一根落在 75~80 区间的柱子（真实值或抬高值），避免相邻显示值相同
@@ -308,7 +321,7 @@
 
       var lessons = {};
       if (hasReal) {
-        courses.forEach(function (cn) {
+        stuCourses.forEach(function (cn) {
           var l = learnRec.lessons && learnRec.lessons[cn];
           if (!l) return;
           var accuracy = (+l.quizAnswer || 0) > 0
@@ -328,7 +341,7 @@
           };
         });
       }
-      var st = hasReal ? learnRec.stats : null;
+      var st = hasReal ? baseStats : null;
       // 家长端展示口径：开启下限后，综合正确率与评语中的百分比同步抬高，
       // 但不改写工作台真实数据（st 本身只读，这里生成展示副本）。
       var displayAcc = st ? floorRatio(st.accuracy == null ? null : st.accuracy) : null;
@@ -343,7 +356,7 @@
       var autoComment = '', customComment = '';
       if (hasReal) {
         var tmpS = { name: name, id: rid || (learnRec && learnRec.id) || '', stats: displayStats || st, lessons: lessons };
-        autoComment = buildTeacherComment(tmpS, courses, accFloorFor, autoLib);
+        autoComment = buildTeacherComment(tmpS, stuCourses, accFloorFor, autoLib);
         customComment = resolveCustomComment(tmpS, commentLib, (learnRec && learnRec.customComment) || '');
       }
 
@@ -362,6 +375,8 @@
           homework: null, progress: null, minutes: null
         },
         lessons: lessons,
+        // 该学员分享图实际展示的课节（老师可按学员勾选，未勾选则为全班可见课节）
+        courses: stuCourses,
         knowledge: stageKnowledge,
         comment: { auto: autoComment, custom: customComment }
       };

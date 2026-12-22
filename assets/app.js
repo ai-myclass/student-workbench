@@ -1319,12 +1319,35 @@
     currentDrawer.student.customComment = ta.value.trim();
     save();
     var s = currentDrawer.student;
-    var drawerCourses = (db.statCourses && db.statCourses.length) ? db.statCourses : db.courses;
-    var autoPrev = SWBShare.buildTeacherComment(s, drawerCourses, db.autoLib);
-    var customPrev = s.customComment ? s.customComment : SWBShare.resolveCustomComment(s, db.commentLib || [], '');
+    var drawerCourses = effectiveShareCourses(s);
+    var viewS = Object.assign({}, s, { stats: SWB.studentStats(db, s, drawerCourses) });
+    var autoPrev = SWBShare.buildTeacherComment(viewS, drawerCourses, db.autoLib);
+    var customPrev = s.customComment ? s.customComment : SWBShare.resolveCustomComment(viewS, db.commentLib || [], '');
     var pv = $('#cmtFullPreview');
     if (pv) pv.textContent = (autoPrev + (customPrev ? '\n' + customPrev : '')) || '（暂无学习数据，暂不能生成评语）';
     toast('已保存自定义评语');
+  }
+
+  /* ---------------- 分享图展示课节（按学员勾选） ---------------- */
+  /** 刷新勾选数量提示 */
+  function updateShareCourseCount() {
+    var box = $('#shareCourseCount'); if (!box) return;
+    var all = $$('#drawerContent [data-sc]');
+    var on = all.filter(function (cb) { return cb.checked; }).length;
+    box.textContent = '已选 ' + on + ' / ' + all.length + ' 讲';
+  }
+  /** 保存该学员的分享图展示课节；全选或空勾选都视为"默认全部"，存 null */
+  function saveShareCourses() {
+    if (!currentDrawer || !currentDrawer.student) return;
+    var s = currentDrawer.student;
+    var all = $$('#drawerContent [data-sc]');
+    if (!all.length) return;
+    var picked = all.filter(function (cb) { return cb.checked; }).map(function (cb) { return cb.getAttribute('data-sc'); });
+    var def = all.length === picked.length ? null : (picked.length ? picked : null);
+    s.shareCourses = def;
+    save();
+    toast('已保存该学员的分享图展示课节' + (def ? '（' + picked.length + ' 讲）' : '（默认全部）'));
+    redrawDrawer();
   }
 
   /* ---------------- 生成学习情况分享图 ---------------- */
@@ -1333,11 +1356,25 @@
   /** 取某个指标在单讲上的取值（0~1，缺失返回 null） */
   function lessonVal(key, l) { return SWBShare.lessonVal(key, l); }
 
+  /** 分享图可选的课节全集（与默认口径一致：正课优先） */
+  function shareCoursePool() {
+    return (db.statCourses && db.statCourses.length) ? db.statCourses : (db.courses || []);
+  }
+  /** 学员在分享图中展示的课节：未勾选（null/空）→ 全部；已勾选 → 只取勾选且在可用范围内的课节 */
+  function effectiveShareCourses(s) {
+    var pool = shareCoursePool();
+    var picked = s && s.shareCourses;
+    if (!Array.isArray(picked) || !picked.length) return pool;
+    var set = {}; picked.forEach(function (c) { set[c] = true; });
+    var list = pool.filter(function (c) { return set[c]; });
+    return list.length ? list : pool;
+  }
+
   function openShare() {
     if (!currentDrawer) return;
     var s = currentDrawer.student;
     if (!s || !Object.keys(s.lessons || {}).length) { toast('该学员暂无学习数据，无法生成分享图'); return; }
-    var courses = (db.statCourses && db.statCourses.length) ? db.statCourses : db.courses;
+    var courses = effectiveShareCourses(s);
     if (!courses.length) { toast('还没有可统计的讲次'); return; }
     shareState = { student: s, courses: courses };
     $('#shareOpts').innerHTML = SHARE_METRICS.map(function (m) {
@@ -1392,6 +1429,8 @@
     if (!shareState) return;
     var cv = $('#shareCanvas');
     var s = shareState.student, courses = shareState.courses;
+    // 勾选课节后，分享图顶部综合指标与评语按所选课节重算，避免"图里只列3讲、指标却按18讲"的口径错位
+    s = Object.assign({}, s, { stats: SWB.studentStats(db, s, courses) });
     var showChips = $('#shareChips').checked;
     var chosen = {};
     SHARE_METRICS.forEach(function (m) {
@@ -1814,9 +1853,10 @@
     // 老师自定义评语（覆盖评语库，出现在家长分享图）
     if (s) {
       var cc = (s.customComment || '').trim();
-      var drawerCourses = (db.statCourses && db.statCourses.length) ? db.statCourses : db.courses;
-    var autoPrev = SWBShare.buildTeacherComment(s, drawerCourses, db.autoLib);
-    var customPrev = cc ? cc : SWBShare.resolveCustomComment(s, db.commentLib || [], '');
+      var drawerCourses = effectiveShareCourses(s);
+      var viewS = Object.assign({}, s, { stats: SWB.studentStats(db, s, drawerCourses) });
+      var autoPrev = SWBShare.buildTeacherComment(viewS, drawerCourses, db.autoLib);
+      var customPrev = cc ? cc : SWBShare.resolveCustomComment(viewS, db.commentLib || [], '');
       var fullPrev = autoPrev + (customPrev ? '\n\n' + customPrev : '');
       html += '<div class="card"><div class="lesson-head"><h3>老师自定义评语</h3>' +
         '<span class="sub" style="font-size:11.5px;color:#94A3B8">显示在家长分享图，留空则按评语库综合分匹配</span></div>' +
@@ -1825,6 +1865,32 @@
         '<div id="cmtFullPreview" style="margin-top:6px;white-space:pre-wrap;line-height:1.75;font-weight:400">' + esc(fullPrev || '（暂无学习数据，暂不能生成评语）') + '</div></div>' +
         '<div class="cmt-actions"><button class="btn btn-primary btn-sm" id="btnSaveCustomComment">保存评语</button>' +
         '</div>';
+    }
+
+    // 分享图展示课节：按学员勾选（仅对这位学员的分享图生效）
+    if (s && Object.keys(s.lessons || {}).length) {
+      var pool = shareCoursePool();
+      if (pool.length) {
+        var picked = (Array.isArray(s.shareCourses) && s.shareCourses.length) ? s.shareCourses : null;
+        var pickedSet = {};
+        (picked || []).forEach(function (c) { pickedSet[c] = true; });
+        html += '<div class="card share-course-card"><div class="lesson-head"><h3>分享图展示课节</h3>' +
+          '<span class="sub" style="font-size:11.5px;color:#94A3B8">仅对该学员生效 · 不勾选则默认全部正课</span></div>' +
+          '<div class="share-course-grid">' +
+          pool.map(function (cn) {
+            var on = picked ? !!pickedSet[cn] : true;
+            return '<label class="share-course-item"><input type="checkbox" data-sc="' + esc(cn) + '"' + (on ? ' checked' : '') + '>' +
+              '<span>' + esc(shortLesson(cn)) + '</span></label>';
+          }).join('') +
+          '</div>' +
+          '<div class="share-course-bar"><span class="share-course-count" id="shareCourseCount"></span>' +
+          '<span class="share-course-btns">' +
+          '<button type="button" class="mini-btn" id="btnScAll">全选</button>' +
+          '<button type="button" class="mini-btn" id="btnScNone">全不选</button>' +
+          '<button type="button" class="mini-btn" id="btnScDefault">恢复默认</button>' +
+          '<button type="button" class="btn btn-primary btn-sm" id="btnSaveShareCourses">保存设置</button>' +
+          '</span></div></div>';
+      }
     }
 
     // 每讲明细
@@ -1840,6 +1906,7 @@
     }
 
     $('#drawerContent').innerHTML = html;
+    updateShareCourseCount();
     $('#drawer').hidden = false;
     $('#drawerMask').hidden = false;
     document.body.style.overflow = 'hidden';
@@ -2349,6 +2416,8 @@
     (base.students || []).forEach(function (s) {
       var l = s && s.id && byId[String(s.id)];
       if (l && l.customComment) s.customComment = l.customComment;
+      // 分享图展示课节：本机勾选优先（null 表示恢复默认，也要覆盖旧的云端勾选）
+      if (l && Object.prototype.hasOwnProperty.call(l, 'shareCourses')) s.shareCourses = l.shareCourses;
     });
     // 内容配置（老师在本机编辑的模板库）以本机为准：
     // 基准库可能来自云端旧备份（数据量更大时被选中），若不覆盖，本机刚改的
@@ -2805,8 +2874,21 @@
       if (e.target.closest('#btnShare')) { openShare(); return; }
       if (e.target.closest('#btnRename')) { startRename(); return; }
       if (e.target.closest('#btnSaveCustomComment')) { saveCustomComment(); return; }
+      if (e.target.closest('#btnScAll')) {
+        $$('#drawerContent [data-sc]').forEach(function (cb) { cb.checked = true; }); updateShareCourseCount(); return;
+      }
+      if (e.target.closest('#btnScNone')) {
+        $$('#drawerContent [data-sc]').forEach(function (cb) { cb.checked = false; }); updateShareCourseCount(); return;
+      }
+      if (e.target.closest('#btnScDefault')) {
+        $$('#drawerContent [data-sc]').forEach(function (cb) { cb.checked = true; }); updateShareCourseCount(); return;
+      }
+      if (e.target.closest('#btnSaveShareCourses')) { saveShareCourses(); return; }
       var ed = e.target.closest('.row-edit');
       if (ed) openLessonEditor(ed.dataset.lesson, currentDrawer && currentDrawer.student);
+    });
+    $('#drawerContent').addEventListener('change', function (e) {
+      if (e.target.closest('[data-sc]')) updateShareCourseCount();
     });
 
     // 示例数据

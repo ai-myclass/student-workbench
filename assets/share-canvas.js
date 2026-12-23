@@ -453,11 +453,9 @@
     ctx.fillText((s.name || '?').slice(0, 1), ax, ay + 2);
     ctx.textAlign = 'left';
     ctx.fillStyle = '#0F172A'; ctx.font = '800 52px "PingFang SC",sans-serif';
-    ctx.fillText(s.name || '未命名', 52 + 188, cardY + 64);
-    ctx.fillStyle = '#475569'; ctx.font = '500 27px "PingFang SC",sans-serif';
-    ctx.fillText([s.grade, s.gender].filter(Boolean).join(' · ') || '信息待完善', 52 + 188, cardY + 110);
+    ctx.fillText(s.name || '未命名', 52 + 188, cardY + 86);
     ctx.fillStyle = '#94A3B8'; ctx.font = '400 24px "PingFang SC",sans-serif';
-    ctx.fillText('学员ID ' + shortId(s.id) + (s.phone ? '  ·  ' + maskPhone(s.phone) : ''), 52 + 188, cardY + 144);
+    ctx.fillText('学员ID ' + shortId(s.id), 52 + 188, cardY + 130);
 
     // 顶部综合指标卡片
     if (showChips && chipsY != null) {

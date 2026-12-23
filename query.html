@@ -257,6 +257,7 @@
 </div>
 
 <script src="assets/share-canvas.js"></script>
+<script src="vendor/workbuddy-cloud-sdk.global.js"></script>
 <script>
 /* ═══════════════ 手机号哈希（与导出工具完全一致） ═══════════════ */
 function normalizePhone(v) { return String(v == null ? '' : v).replace(/\D/g, ''); }
@@ -300,7 +301,64 @@ function escapeHtml(s) {
 }
 
 /* ═══════════════ 加载数据 ═══════════════ */
+var OWNER = new URLSearchParams(location.search).get('owner') || '';
+var cloudClient = null;
+var cloudResolvingToken = false;
+var CLOUD_ENDPOINT = 'https://student-workbench.app.workbuddy.host';
+function cloudProxyFetch(input, init) {
+  var raw = typeof input === 'string' ? input : (input && input.url) || String(input);
+  var prefix = CLOUD_ENDPOINT + '/.cloud/';
+  if (raw.indexOf(prefix) === 0) {
+    var h = new Headers((init && init.headers) || {});
+    h.delete('Authorization');
+    var target = '/__cloud/' + raw.slice(prefix.length);
+    var opts = Object.assign({}, init, { headers: h });
+    if (cloudResolvingToken || !cloudClient) return fetch(target, opts);
+    cloudResolvingToken = true;
+    return cloudClient.auth.getAccessToken().catch(function(){ return null; }).then(function(tk){
+      cloudResolvingToken = false;
+      if (tk) h.set('x-swb-token', tk);
+      else h.delete('x-swb-token');
+      return fetch(target, opts);
+    });
+  }
+  return fetch(input, init);
+}
+function getCloudClient() {
+  if (cloudClient) return cloudClient;
+  cloudClient = window.WorkBuddyCloud.createWorkBuddyCloud({
+    endpoint: CLOUD_ENDPOINT,
+    oauthRelayBaseUrl: 'https://www.workbuddy.cn/v2/as/genie-baas/oauth',
+    publishableKey: 'wbpk_IeITQTfZatFCaqh4YTUegl_mZzUcIejh3xmxGRmEPQ3STHgntDPBP7o',
+    fetch: cloudProxyFetch
+  });
+  return cloudClient;
+}
 function loadData(cb) {
+  if (OWNER) {
+    getCloudClient().database
+      .from('parent_snapshots')
+      .select('data')
+      .eq('owner_id', OWNER)
+      .maybeSingle()
+      .then(function (res) {
+        if (res.error || !res.data || !res.data.data) {
+          DATA = null; loaded = false;
+          showErr('该账号尚未发布家长查询数据，请联系老师先点「更新家长查询」');
+          cb();
+          return;
+        }
+        DATA = res.data.data;
+        loaded = true;
+        cb();
+      })
+      .catch(function () {
+        loaded = false;
+        showErr('家长查询数据加载失败，请稍后重试');
+        cb();
+      });
+    return;
+  }
   fetch('./data/students.json?' + Date.now())
     .then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);

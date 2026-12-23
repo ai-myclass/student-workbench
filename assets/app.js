@@ -6,7 +6,6 @@
   'use strict';
 
   var U = SWB.util;
-  var LS_KEY = 'swb_student_workbench_v2';
   // 家长查询页一键同步相关配置（GitHub 仓库与文件）
   var GH_TOKEN_KEY = 'swb_gh_token';                 // 仅存本机浏览器
   var GH_API_BASE = 'https://api.github.com';
@@ -30,7 +29,14 @@
   ];
 
   var loadRepaired = 0;            // 本次加载触发的自愈次数（>0 表示需落盘）
-  var db = load();
+  var LS_USER_PREFIX = 'swb_user_'; // 按账号隔离的本机缓存前缀
+  var currentUid = '';             // 当前登录账号 uid；为空时不读写任何工作台数据
+  var accountBound = false;        // bind() 是否已执行（只绑一次）
+  var cloudSaveTimer = null;
+  var cloudSaving = false;
+  var cloudSaveQueued = false;
+  var lastCloudSavedAt = '';
+  var db = SWB.refresh(SWB.emptyDB());
   var view = 'dashboard';
   var keyword = '';
   var batchTokens = [];          // 批量查询：粘贴的学员 ID / 手机号（精确匹配）
@@ -71,24 +77,21 @@
     ];
   }
 
-  /* ---------------- 存储 ---------------- */
-  function load() {
+  /* ---------------- 存储（按账号隔离） ---------------- */
+  function userCacheKey(uid) { return LS_USER_PREFIX + uid + '_v2'; }
+
+  /** 归一化任意来源（本机缓存 / 个人云端 / 旧数据迁移）的 DB 对象 */
+  function normalizeDB(src) {
     try {
-      var raw = localStorage.getItem(LS_KEY) || localStorage.getItem('swb_student_workbench_v1');
-      if (!raw) return SWB.refresh(SWB.emptyDB());
-      var d = JSON.parse(raw);
-      if (!d || !d.students) return SWB.refresh(SWB.emptyDB());
+      var d = (src && typeof src === 'object') ? JSON.parse(JSON.stringify(src)) : null;
+      if (!d || !d.students) d = SWB.emptyDB();
       d.courses = d.courses || [];
       d.activeCourses = d.activeCourses || [];
       d.sources = d.sources || [];
       d.roster = d.roster || { students: [], sources: [], updatedAt: null, fields: [] };
-      // 阶段知识点：course -> points[]，默认空
       if (!d.knowledge) d.knowledge = [];
-      // 评语库：按综合分区间的自定义寄语模板；首次使用播种默认模板
       if (!d.commentLib) d.commentLib = defaultCommentLib();
-      // 系统自动客观评价库：按维度（总体基调/听课/答题/作业）分组的区间模板
       if (!d.autoLib) d.autoLib = SWBShare.defaultAutoLib();
-      // 家长可见范围：老师选择家长查询端可展示的讲次与阶段数据；缺省为全部可见
       if (!d.parentScope) d.parentScope = defaultParentScope();
       else {
         if (d.parentScope.courses === undefined) d.parentScope.courses = null;
@@ -96,27 +99,82 @@
         if (d.parentScope.showStageKnowledge === undefined) d.parentScope.showStageKnowledge = true;
         if (d.parentScope.floorAccuracy === undefined) d.parentScope.floorAccuracy = false;
       }
-      // 先用内置学情表快照补全 db.roster（必须在 refresh 之前，
-      // 否则 applyRoster 的档案匹配会用到过期的本机缓存学情表，导致手机号补不上）
-      var rosterFixed = syncRosterFromBuiltin(d);
       var nd = SWB.refresh(d);
       if (!nd.schedule) nd.schedule = [];
       if (!nd.dated) nd.dated = [];
       if (!nd.todos) nd.todos = {};
-      // 自愈：用内置学情表完整号覆盖旧缓存残留的脱敏/缺失手机号
-      var phoneFixed = repairStudentPhones(nd);
       var accFixed = repairLessonAccuracy(nd);
-      // 标记：本次加载做了自愈 → 启动段需要落盘，否则下次刷新又回到缺号/旧口径
-      loadRepaired = rosterFixed + phoneFixed + accFixed;
+      loadRepaired = accFixed;
       return nd;
     } catch (e) { return SWB.refresh(SWB.emptyDB()); }
   }
-  function save() {
+
+  /** 识别旧版本自动注入造成的「示例班级名单污染」：只有内置名单、没有任何学习数据 */
+  function isBuiltinRosterContamination(d) {
+    if (!d || !d.roster || (d.students && d.students.length)) return false;
+    var r = d.roster;
+    return r.source === '飞书在线学情表（Base · 高途教育）' ||
+           r.updatedAt === '2026-11-09T06:58:08.987Z';
+  }
+
+  function load() {
+    if (!currentUid) return SWB.refresh(SWB.emptyDB());
+    try {
+      var raw = localStorage.getItem(userCacheKey(currentUid));
+      if (!raw) return normalizeDB(null);
+      var parsed = JSON.parse(raw);
+      if (isBuiltinRosterContamination(parsed)) {
+        localStorage.removeItem(userCacheKey(currentUid));
+        return normalizeDB(null);
+      }
+      return normalizeDB(parsed);
+    } catch (e) { return normalizeDB(null); }
+  }
+
+  function saveLocal() {
+    if (!currentUid) return;
     try {
       var a = db.archive; db.archive = [];
-      localStorage.setItem(LS_KEY, JSON.stringify(db));
+      localStorage.setItem(userCacheKey(currentUid), JSON.stringify(db));
       db.archive = a;
     } catch (e) { toast('本地存储空间不足，数据未能保存'); }
+  }
+
+  function setAccountStatus(text, ok) {
+    var el = $('#accountCloudStatus');
+    if (el) { el.textContent = text; el.className = 'sync-status' + (ok ? ' ok' : ''); }
+  }
+
+  /** 防抖自动保存到当前账号专属云端空间（不传 uid，由服务端会话决定归属） */
+  function scheduleCloudSave() {
+    if (!currentUid) return;
+    if (cloudSaveTimer) clearTimeout(cloudSaveTimer);
+    cloudSaveTimer = setTimeout(function () { cloudSaveTimer = null; saveNow(true); }, 1800);
+  }
+
+  function saveNow(silent) {
+    if (!currentUid) return Promise.resolve();
+    if (cloudSaveTimer) { clearTimeout(cloudSaveTimer); cloudSaveTimer = null; }
+    if (cloudSaving) { cloudSaveQueued = true; return Promise.resolve(); }
+    cloudSaving = true;
+    setAccountStatus('正在保存到云端…', false);
+    return window.SWBCloud.saveUserDB(currentUid, db).then(function () {
+      lastCloudSavedAt = new Date().toLocaleString('zh-CN');
+      setAccountStatus('已保存 · ' + lastCloudSavedAt, true);
+      cloudSaving = false;
+      if (cloudSaveQueued) { cloudSaveQueued = false; scheduleCloudSave(); }
+      if (!silent) toast('已保存到当前账号的云端空间');
+    }).catch(function (e) {
+      cloudSaving = false;
+      setAccountStatus('云端保存失败：' + (e && e.message || e), false);
+      if (!silent) toast('云端保存失败：' + (e && e.message || e));
+    });
+  }
+
+  function save() {
+    if (!currentUid) return;   // 未登录绝不落盘，避免串号
+    saveLocal();
+    scheduleCloudSave();
   }
   /** 重新计算（保持当前统计口径） */
   function recompute() {
@@ -2071,16 +2129,6 @@
     return r;
   }
 
-  /** 载入内置的飞书学情表（170 人档案） */
-  function loadRosterSample(silent) {
-    if (!window.SWB_ROSTER || !window.SWB_ROSTER.students) { toast('飞书学情表数据不可用'); return; }
-    if (!silent && hasRoster() &&
-      !confirm('载入飞书学情表会覆盖当前 ' + db.roster.students.length + ' 份学员档案，继续吗？')) return;
-    var snapshot = JSON.parse(JSON.stringify(window.SWB_ROSTER));
-    finishRosterImport(snapshot);
-    if (!silent) toast('飞书学情表已载入');
-  }
-
   function handleRosterFiles(files) {
     var arr = Array.prototype.slice.call(files);
     if (!arr.length) return;
@@ -2218,6 +2266,7 @@
   function getToken() { return (localStorage.getItem(GH_TOKEN_KEY) || '').trim(); }
 
   function saveToken() {
+    if (currentUid) { toast('多账号模式已改用「我的账号与云端数据」，无需 GitHub 令牌'); return; }
     var v = ($('#ghToken').value || '').trim();
     // 若界面显示的是遮罩串且用户未改动，使用内存镜像中的真实令牌
     var real = (ghTokenRaw && /[•]/.test(v)) ? ghTokenRaw : v;
@@ -2239,6 +2288,7 @@
   }
   /** 常用设备：生成一条「更新链接」，自带访问凭证，发到其他设备打开即自动绑定令牌 */
   function genSyncLink() {
+    if (currentUid) { toast('多账号模式下登录同一账号即可跨设备同步，无需更新链接'); return; }
     var token = getToken();
     if (!token) { toast('本设备尚未绑定令牌，无法生成更新链接'); return; }
     var salt = Math.random().toString(36).slice(2, 10);
@@ -2252,6 +2302,7 @@
   }
   /** 其他设备：打开带 ?sync= 的链接时自动恢复令牌并拉取最新数据 */
   function applySyncFromUrl() {
+    if (currentUid) return false;
     var m = location.search.match(/[?&]sync=([^&]+)/);
     if (!m) return false;
     try {
@@ -2273,6 +2324,7 @@
 
   /* 加密云保险箱：令牌经主口令加密后存进公开仓库，其他设备输同一主口令即自动绑定（口令不落云端） */
   function saveTokenVault() {
+    if (currentUid) { toast('多账号模式不使用令牌保险箱'); return; }
     var token = getToken();
     if (!token) { toast('请先在本设备绑定令牌，再保存到保险箱'); return; }
     var p1 = ($('#vaultPass').value || '').trim();
@@ -2291,6 +2343,7 @@
     }).catch(function (e) { toast('保存失败：' + errMsg({ reason: e })); });
   }
   function unlockTokenVault(silent) {
+    if (currentUid) return;
     var p = ($('#vaultPass').value || '').trim() || localStorage.getItem(VAULT_PASS_KEY) || '';
     if (!p) { if (!silent) toast('请输入主口令'); return; }
     if (!silent) toast('正在从云端解锁…');
@@ -2313,6 +2366,7 @@
     }).catch(function (e) { if (!silent) toast('解锁失败：' + errMsg({ reason: e })); });
   }
   function renderVaultStatus() {
+    if (currentUid) return;
     var el = $('#vaultStatus');
     if (!el) return;
     ghGetFile(GH_VAULT_FILE, '').then(function (meta) {
@@ -2432,7 +2486,6 @@
       var json = meta._rawText || decodeB64(meta.content);
       var d = JSON.parse(json);
       SWB.refresh(d);
-      overlayRosterPhones(d);   // 还原学情表完整手机号，与 build 口径一致
       return d;
     }).catch(function () { return null; });
   }
@@ -2459,67 +2512,34 @@
     if (local.parentScope) base.parentScope = JSON.parse(JSON.stringify(local.parentScope));
   }
 
-  /** 把当前数据推送到 GitHub：家长查询页 + 云端备份，触发 Pages 重建，家长立即可查 */
+  /** 把当前账号的数据发布为该账号专属的家长查询快照（owner_id 由服务端会话写入） */
   function syncParentData() {
-    var token = getToken();
-    if (!token) {
-      toast('请先在「数据管理」填写 GitHub 访问令牌');
-      $$('.tab').forEach(function (t) { t.classList.toggle('active', t.dataset.view === 'import'); });
-      $$('.view').forEach(function (v) { v.classList.toggle('active', v.id === 'view-import'); });
-      $('#ghToken').focus();
-      return;
-    }
+    if (!currentUid) { toast('请先登录账号'); return; }
     if (!db.students.length && !hasRoster()) { toast('当前没有数据，无法同步'); return; }
-
     var btn = $('#btnSync');
     btn.disabled = true;
-    toast('正在同步到家长查询页与云端备份…');
-
-    loadCloudDB(token).then(function (cloudDb) {
-      // 以「数据量更大」的一方为基准：本机为空 homeroom 或旧数据时优先用云端最新备份，
-      // 本机已导入更新（如新增讲次）时则用本机，确保家长端始终拿到最新在班数据。
-      var localCount = (db.homeroom || []).length || (db.students || []).length;
-      var cloudCount = cloudDb ? ((cloudDb.homeroom || []).length || (cloudDb.students || []).length) : 0;
-      var buildSource = (cloudDb && cloudCount >= localCount) ? cloudDb : db;
-      overlayLocalCustomComments(buildSource, db);
-
-      var payload, content, cloudPayload, cloudContent;
-      try {
-        payload = SWBParent.build(buildSource, SWB);
-        content = btoa(unescape(encodeURIComponent(JSON.stringify(payload, null, 1))));
-        cloudPayload = sanitizeDBForCloud(buildSource);   // 云端备份以本次发布的基准为准
-        cloudContent = btoa(unescape(encodeURIComponent(JSON.stringify(cloudPayload, null, 1))));
-      } catch (e) {
-        btn.disabled = false;
-        toast('生成失败：' + e.message);
-        return;
-      }
-
-      var ts = new Date().toISOString();
-      var pStudents = pushFile(GH_FILE, content, 'sync: 更新家长查询数据 ' + ts, token);
-      var pCloud = ghGetFile(GH_DB_FILE, token).then(function (meta) {
-        return ghPutFile(GH_DB_FILE, cloudContent, 'sync: 云端备份 ' + ts, token, meta && meta.sha);
-      });
-
-      Promise.allSettled([pStudents, pCloud]).then(function (res) {
-        btn.disabled = false;
-        var okS = res[0].status === 'fulfilled';
-        var okC = res[1].status === 'fulfilled';
-        var n = payload.students.length, q = payload._meta.phoneFull, rep = payload._meta.withData;
-        var src = (buildSource === cloudDb) ? '（已用云端最新在班数据）' : '';
-        if (okS && okC) {
-          toast('已同步！' + n + ' 名学员（' + q + ' 人可查，' + rep + ' 人有报告）· 云端已备份' + src);
-        } else if (okS) {
-          toast('家长查询已更新，但云端备份失败：' + errMsg(res[1]));
-        } else if (okC) {
-          toast('云端已备份，但家长查询更新失败：' + errMsg(res[0]));
-        } else {
-          toast('同步失败：' + errMsg(res[0]));
-        }
-      });
+    toast('正在发布当前账号的家长查询数据…');
+    var payload;
+    try {
+      payload = SWBParent.build(db, SWB);
+      payload._meta = payload._meta || {};
+      payload._meta.owner = currentUid;
+    } catch (e) {
+      btn.disabled = false;
+      toast('生成失败：' + e.message);
+      return;
+    }
+    window.SWBCloud.saveParentSnapshot(currentUid, payload).then(function () {
+      btn.disabled = false;
+      var link = window.SWBCloud.parentQueryUrl(currentUid);
+      var inp = $('#accountParentLink');
+      if (inp) inp.value = link;
+      var n = payload.students.length, q = payload._meta.phoneFull, rep = payload._meta.withData;
+      toast('已发布！' + n + ' 名学员（' + q + ' 人可查，' + rep + ' 人有报告）· 仅本账号家长链接可见');
+      copyText(link).catch(function () {});
     }).catch(function (e) {
       btn.disabled = false;
-      toast('同步失败：' + (e && e.message || e));
+      toast('发布失败：' + (e && e.message || e));
     });
   }
 
@@ -2528,99 +2548,6 @@
     if (/401|403/.test(m)) return '令牌无权限，请确认具有该仓库 repo 权限';
     if (/network|Failed to fetch|CORS/i.test(m)) return '网络或跨域被拦截，请检查网络后重试';
     return m;
-  }
-
-  /**
-   * 把内置飞书学情表（含完整手机号）按 id 补回 db.roster：
-   * 云端备份的 roster 手机号常为空/脱敏，导致家长端按手机号查不到孩子。
-   * 仅在校验到 roster 手机号缺失时回填，不覆盖已有的完整手机号。
-   */
-  function overlayRosterPhones(d) {
-    if (!window.SWB_ROSTER || !window.SWB_ROSTER.students) return;
-    if (!d.roster || !d.roster.students || !d.roster.students.length) {
-      d.roster = JSON.parse(JSON.stringify(window.SWB_ROSTER));
-      return;
-    }
-    var full = {};
-    window.SWB_ROSTER.students.forEach(function (r) {
-      if (r && String(r.phone || '').replace(/\D/g, '').length >= 11) full[String(r.id || r.key)] = r;
-    });
-    d.roster.students.forEach(function (r) {
-      if (!r) return;
-      var k = String(r.id || r.key || '');
-      var f = full[k];
-      if (f && String(r.phone || '').replace(/\D/g, '').length < 11) {
-        r.phone = f.phone;
-        if (f.grade != null) r.grade = f.grade;
-        if (f.school != null) r.school = f.school;
-        if (f.gender != null) r.gender = f.gender;
-      }
-    });
-  }
-
-  /**
-   * 用内置学情表(SWB_ROSTER, 飞书 Base 快照, 含完整手机号) 回填 db.students[].phone 中
-   * 缺失 / 脱敏(含 ****) / 位数不足 的号码，保证「批量复制手机号」永远拿到完整号。
-   * 仅在「内置有更完整号码」时覆盖：已有 11 位完整号的绝不改成脱敏号。
-   * 用于根治旧缓存(补全前批次)残留掩码号的问题——每次加载自动自愈。
-   */
-  /**
-   * 把内置学情表快照（assets/roster-data.js，飞书最新导��）合并进 db.roster。
-   *
-   * 背景：db.roster 是本机缓存的学情表副本，可能是旧版本甚至为空（用户从没用过
-   * 「导入学情表」时）。而 applyRoster() 的档案匹配依赖 db.roster.students，
-   * 于是旧缓存里缺失/脱敏的手机号就补不上——「学员档案」匹配与「复制手机号」都受影响。
-   * 这里以内置快照为准做增量合并：
-   *   ① 内置有、本地缺/不完整的手机号 → 用内置的完整号覆盖
-   *   ② 内置新增的学员 → 补进 db.roster
-   *   ③ 本地独有的学员 → 保留不动
-   */
-  function syncRosterFromBuiltin(d) {
-    if (!window.SWB_ROSTER || !window.SWB_ROSTER.students || !window.SWB_ROSTER.students.length) return 0;
-    d.roster = d.roster || { students: [], sources: [], updatedAt: null, fields: [] };
-    d.roster.students = d.roster.students || [];
-    var byKey = {};
-    d.roster.students.forEach(function (r) { if (r) byKey[String(r.id || r.key || '')] = r; });
-    var n = 0;
-    window.SWB_ROSTER.students.forEach(function (br) {
-      if (!br) return;
-      var k = String(br.id || br.key || '');
-      if (!k) return;
-      var cur = byKey[k];
-      if (!cur) {
-        // 内置新增：复制整条档案（不含 lessons，避免带入学习数据）
-        var copy = JSON.parse(JSON.stringify(br));
-        delete copy.lessons;
-        d.roster.students.push(copy);
-        byKey[k] = copy;
-        n++;
-        return;
-      }
-      // 本地已有：手机号/年级/性别等以内置的完整值为准（仅在本地缺失或不完整时覆盖）
-      if (br.phone && String(cur.phone || '').replace(/\D/g, '').length !== 11) {
-        cur.phone = br.phone; n++;
-      }
-      ['grade', 'gender', 'regStatus', 'renewStatus', 'nickname', 'remark'].forEach(function (f) {
-        if (!cur[f] && br[f]) cur[f] = br[f];
-      });
-    });
-    return n;
-  }
-
-  function repairStudentPhones(d) {
-    if (!window.SWB_ROSTER || !window.SWB_ROSTER.students) return 0;
-    var full = {};
-    window.SWB_ROSTER.students.forEach(function (r) {
-      if (r && String(r.phone || '').replace(/\D/g, '').length >= 11) full[String(r.id || r.key)] = r.phone;
-    });
-    var n = 0;
-    (d.students || []).forEach(function (s) {
-      if (!s) return;
-      if (String(s.phone || '').replace(/\D/g, '').length >= 11) return; // 已有完整号，不动
-      var f = full[String(s.id || '')];
-      if (f) { s.phone = f; n++; }
-    });
-    return n;
   }
 
   /**
@@ -2646,58 +2573,106 @@
     return n;
   }
 
-  /** 从云端拉取数据到本机（跨设备更新）。公开文件免令牌即可读取 */
+  /** 从当前账号专属云端空间重新加载数据 */
   function loadFromCloud(silent) {
-    var token = getToken();
-    if (!silent) toast('正在从云端加载数据…');
-    ghGetFile(GH_DB_FILE, token).then(function (meta) {
-      if (!meta || !meta.content) {
-        if (!silent) toast('云端还没有备份，请先在常用设备点「更新家长查询」');
+    if (!currentUid) return Promise.resolve();
+    if (!silent && (db.students.length || hasRoster())) {
+      if (!confirm('从云端重新加载会覆盖当前本机数据，继续吗？')) return Promise.resolve();
+    }
+    if (!silent) toast('正在从当前账号云端加载数据…');
+    return window.SWBCloud.loadUserDB(currentUid).then(function (json) {
+      if (!json) {
+        if (!silent) toast('云端还没有该账号的数据，可先点「立即保存到云端」');
         return;
       }
-      var json;
-      try {
-        json = JSON.parse(meta._rawText || decodeURIComponent(escape(atob(meta.content))));
-      } catch (e) { toast('云端数据解析失败'); return; }
-
-      if (!silent && (db.students.length || hasRoster())) {
-        if (!confirm('从云端加载会用最新备份覆盖当前本机数据，继续吗？')) return;
-      }
-      db = SWB.refresh(json);
-      overlayRosterPhones(db); // 补回学情表完整手机号，保证家长端可查询
-      repairStudentPhones(db); // 同步自愈主表手机号（防止旧缓存掩码号残留）
-      repairLessonAccuracy(db); // 自愈：单讲正确率统一为「答对/作答」
-      lessonScope = ''; keyword = ''; filterGrade = ''; filterMatch = ''; archiveKw = ''; archiveFilter = '';
-      sortKey = 'score'; sortDir = 'desc'; clearRanges(); rangePanelOpen = false; selectedIds = {};
-      clearBatchQuery(false);
-      $('#searchInput').value = ''; $('#archiveSearch').value = '';
-      save(); renderAll();
+      applyLoadedDB(json);
       var when = json.updatedAt ? new Date(json.updatedAt).toLocaleString('zh-CN') : '未知时间';
-      toast('已从云端加载（备份更新于 ' + when + '）');
-      renderCloudStatus();
+      setAccountStatus('已加载 · ' + when, true);
+      if (!silent) toast('已从当前账号云端加载（更新于 ' + when + '）');
     }).catch(function (e) {
-      // 匿名读取被拒（极少见，公开仓库不会）且本机无令牌时，提示绑定
-      if (/401|403/.test((e && e.message) || '') && !token) {
-        if (!silent) toast('云端读取被拒，请先绑定令牌或打开更新链接');
-        return;
-      }
-      if (!silent) toast('云端加载失败：' + errMsg({ reason: e }));
+      if (!silent) toast('云端加载失败：' + (e && e.message || e));
     });
   }
 
+  function applyLoadedDB(json) {
+    db = normalizeDB(json);
+    lessonScope = ''; keyword = ''; filterGrade = ''; filterMatch = ''; archiveKw = ''; archiveFilter = '';
+    sortKey = 'score'; sortDir = 'desc'; clearRanges(); rangePanelOpen = false; selectedIds = {};
+    clearBatchQuery(false);
+    var si = $('#searchInput'), ai = $('#archiveSearch');
+    if (si) si.value = '';
+    if (ai) ai.value = '';
+    saveLocal();
+    renderAll();
+    fitAllSelects();
+  }
+
   function renderCloudStatus() {
-    var el = $('#cloudStatus');
-    if (!el) return;
-    ghGetFile(GH_DB_FILE, getToken()).then(function (meta) {
-      if (!meta || !meta.content) { el.textContent = '云端暂无备份'; el.className = 'sync-status'; return; }
-      var json;
-      try { json = JSON.parse(decodeURIComponent(escape(atob(meta.content)))); }
-      catch (e) { el.textContent = '云端备份（解析失败）'; return; }
-      var when = json.updatedAt ? new Date(json.updatedAt).toLocaleString('zh-CN') : '';
-      var cnt = (json.students ? json.students.length : 0) + (json.roster && json.roster.students ? json.roster.students.length : 0);
-      el.textContent = '云端备份：' + when + ' · ' + cnt + ' 条记录' + (getToken() ? '' : '（未绑定令牌，仅读取）');
-      el.className = 'sync-status ok';
-    }).catch(function () { el.textContent = '云端状态获取失败'; el.className = 'sync-status'; });
+    if (!currentUid) return;
+    setAccountStatus(lastCloudSavedAt ? ('已保存 · ' + lastCloudSavedAt) : '尚未同步', !!lastCloudSavedAt);
+  }
+
+  /** 登录后载入该账号数据；未登录不渲染任何学员信息 */
+  function enterAccount(session, isNewSignIn) {
+    currentUid = window.SWBCloud.uid();
+    if (!currentUid) return;
+    if (!accountBound) { bind(); accountBound = true; }
+    var name = window.SWBCloud.displayName();
+    var nameEl = $('#accountSyncName'); if (nameEl) nameEl.textContent = name;
+    var avatar = $('#accountAvatar'); if (avatar) avatar.textContent = (name || '账').slice(0, 1);
+    var parentInp = $('#accountParentLink'); if (parentInp) parentInp.value = window.SWBCloud.parentQueryUrl(currentUid);
+    lastCloudSavedAt = '';
+    renderCloudStatus();
+
+    window.SWBCloud.loadUserDB(currentUid).then(function (cloudDB) {
+      if (cloudDB && isBuiltinRosterContamination(cloudDB)) {
+        // 旧版本曾把内置班级名单自动注入所有账号，这里自动清理并覆盖云端基线
+        applyLoadedDB(SWB.emptyDB());
+        saveNow(true);
+        toast('已清理本账号中旧版本混入的示例班级数据，现在可以从零导入自己的学员数据');
+        return;
+      }
+      if (cloudDB) {
+        applyLoadedDB(cloudDB);
+        lastCloudSavedAt = cloudDB.updatedAt ? new Date(cloudDB.updatedAt).toLocaleString('zh-CN') : '已同步';
+        renderCloudStatus();
+      } else {
+        applyLoadedDB(load());
+        saveNow(true);   // 为新账号建立独立云端基线，绝不使用其他账号的共享文件
+      }
+    }).catch(function (e) {
+      applyLoadedDB(load());
+      setAccountStatus('云端读取失败，当前显示本机缓存', false);
+      toast('云端读取失败：' + (e && e.message || e));
+    });
+  }
+
+  /** 退出登录：清空内存与定时器，防止下一个账号看到上一个账号的界面 */
+  function leaveAccount() {
+    if (cloudSaveTimer) { clearTimeout(cloudSaveTimer); cloudSaveTimer = null; }
+    cloudSaving = false; cloudSaveQueued = false;
+    currentUid = '';
+    db = SWB.refresh(SWB.emptyDB());
+    loadRepaired = 0;
+    lastCloudSavedAt = '';
+  }
+
+  /** 从本机选择工作台备份 JSON，导入当前账号（所有账号通用，互不共享） */
+  function importDBFile(file) {
+    if (!currentUid || !file) return;
+    var fr = new FileReader();
+    fr.onload = function (e) {
+      var src;
+      try { src = JSON.parse(e.target.result); } catch (err) { toast('JSON 解析失败，请选择工作台导出的备份文件'); return; }
+      if (!src || !Array.isArray(src.students)) { toast('文件不是有效的工作台备份数据'); return; }
+      if (!confirm('导入 ' + src.students.length + ' 名学员会覆盖当前账号的数据，继续吗？')) return;
+      db = normalizeDB(src);
+      saveLocal();
+      renderAll(); fitAllSelects();
+      saveNow(false);
+      toast('已导入 ' + db.students.length + ' 名学员到当前账号');
+    };
+    fr.readAsText(file, 'utf-8');
   }
 
   /* =========================================================
@@ -2946,7 +2921,6 @@
     $('#btnPickRoster').addEventListener('click', function () { $('#rosterInput').click(); });
     $('#rosterInput').addEventListener('change', function () { handleRosterFiles(this.files); this.value = ''; });
     bindDropzone('#rosterDrop', handleRosterFiles);
-    $('#btnLoadRoster').addEventListener('click', function () { loadRosterSample(false); });
 
     window.addEventListener('dragover', function (e) { e.preventDefault(); });
     window.addEventListener('drop', function (e) { e.preventDefault(); });
@@ -2988,6 +2962,16 @@
     $('#btnUnlockVault').addEventListener('click', function () { unlockTokenVault(false); });
     $('#btnSaveToken').addEventListener('click', saveToken);
     $('#ghToken').addEventListener('input', function () { ghTokenRaw = this.value; });
+    // 账号云端数据
+    $('#btnAccountSaveNow').addEventListener('click', function () { saveNow(false); });
+    $('#btnAccountReload').addEventListener('click', function () { loadFromCloud(false); });
+    $('#btnAccountImportDB').addEventListener('click', function () { $('#dbImportInput').click(); });
+    $('#dbImportInput').addEventListener('change', function () { importDBFile(this.files && this.files[0]); this.value = ''; });
+    $('#btnCopyParentLink').addEventListener('click', function () {
+      var link = $('#accountParentLink').value;
+      if (!link) { toast('请先点「更新家长查询」生成链接'); return; }
+      copyText(link).then(function () { toast('家长查询链接已复制'); }).catch(function () { toast('请手动复制文本框中的链接'); });
+    });
     $('#btnClear').addEventListener('click', function () {
       if (!db.students.length && !hasRoster()) { toast('当前没有数据'); return; }
       if (!confirm('确定清空全部数据吗？包含 ' + db.students.length + ' 名学员与 ' +
@@ -3820,38 +3804,9 @@
     toast('课表已清空');
   }
 
-  /* ---------------- 启动 ---------------- */
-  bind();
-  renderAll();
-  fitAllSelects();
-
-  // 存量数据自愈并落盘：
-  //   ① 单讲正确率统一为「答对/作答」（旧数据为「答对/推送」口径）
-  //   ② 学员手机号用内置学情表回填（旧缓存残留缺失/脱敏号）
-  // 自愈只改内存，若不落盘则下次刷新又会回到缺号/旧口径，故此处统一 save()
-  if (loadRepaired) {
-    recompute();
-    save();
-    renderAll();
-  }
-
-  // 若通过「更新链接」打开，先自动绑定令牌并从云端拉取最新数据（其他设备免手填令牌）
-  var fromSyncLink = applySyncFromUrl();
-  // 若本机已记住主口令且未绑令牌，自动从云端保险箱解锁（其他设备免手填令牌）
-  var vaultAuto = applyVaultFromStart();
-
-  // 首次打开且无任何数据：若已绑定令牌（非链接/保险箱场景），优先从云端拉取（跨设备开用）；否则载入示例与飞书学情表
-  if (!fromSyncLink && !vaultAuto && !db.roster.students.length && !db.students.length) {
-    if (getToken()) {
-      loadFromCloud(true);
-    } else {
-      if (window.SWB_SAMPLE && window.SWB_SAMPLE.students) {
-        var s = JSON.parse(JSON.stringify(window.SWB_SAMPLE));
-        SWB.mergeInto(db, s);
-        recompute();
-      }
-      loadRosterSample(true);
-      toast('已自动载入飞书学情表（170 人）与示例学习数据');
-    }
-  }
+  /* ---------------- 启动：先验证账号身份，再进入个人工作台 ---------------- */
+  window.SWBCloud.start({
+    onSignedIn: function (session, isNewSignIn) { enterAccount(session, isNewSignIn); },
+    onSignedOut: function () { leaveAccount(); }
+  });
 })();

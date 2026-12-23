@@ -94,6 +94,12 @@
     var m = s.match(/^第\s*\d+\s*讲/);
     return m ? m[0] : s;
   }
+  /** 取课节名里的真实讲次号（如「第4讲 …」→ "4"）；取不到时回退为序号+1 */
+  function lessonNo(cn, i) {
+    var m = String(cn || '').match(/第\s*(\d+)\s*讲/);
+    if (m) return String(parseInt(m[1], 10));
+    return String((i || 0) + 1);
+  }
 
   /* ---------------- 指标计算 ---------------- */
   /** 单讲正确率（0~1）：优先用数据里的 accuracy 字段（0~100 百分比），再由答对/作答兜底。
@@ -510,13 +516,13 @@
       };
       var py = function (v) { return plotT + (plotB - plotT) * (1 - v); };
 
-      // X 轴标签
+      // X 轴标签（用课程名里的真实讲次号，支持只展示部分课节时仍显示第 N 讲）
       var step = courses.length > 14 ? 2 : 1;
       courses.forEach(function (cn, i) {
         if (i % step !== 0 && i !== courses.length - 1) return;
         ctx.fillStyle = '#94A3B8'; ctx.font = '500 22px "PingFang SC",sans-serif';
         ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-        ctx.fillText(String(i + 1), px(i), plotB + 24);
+        ctx.fillText(lessonNo(cn, i), px(i), plotB + 24);
       });
       ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(plotL, plotB); ctx.lineTo(plotR, plotB); ctx.stroke();
@@ -622,6 +628,7 @@
   AUTO_LIB_DIMS: AUTO_LIB_DIMS,
     lessonScore: lessonScore,
     lessonVal: lessonVal,
+    lessonNo: lessonNo,
     colorOf: colorOf,
     shortId: shortId,
     maskPhone: maskPhone,

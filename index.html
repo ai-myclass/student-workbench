@@ -11,6 +11,46 @@
 </head>
 <body data-page-node-id="jyrWDoJEFmW0imKrFNZc8O">
 
+<!-- ============ 账号登录 / 注册（未登录时锁定工作台） ============ -->
+<div class="auth-gate" id="authGate" hidden>
+  <div class="auth-card">
+    <div class="auth-brand">
+      <img class="brand-logo" src="assets/img/mascot.svg" alt="学习小助手" />
+      <div>
+        <h1>学员学习数据统计工作台</h1>
+        <p>登录后导入、查看和管理你自己的学员数据，多账号互不干扰</p>
+      </div>
+    </div>
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" data-channel="phone">手机号登录 / 注册</button>
+      <button type="button" class="auth-tab" data-channel="email">邮箱登录 / 注册</button>
+    </div>
+    <form id="authForm" autocomplete="on">
+      <div class="auth-field">
+        <label id="authAccountLabel" for="authPhone">手机号</label>
+        <div class="auth-code-row">
+          <input id="authPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="请输入 11 位手机号" autocomplete="tel" />
+          <input id="authEmail" type="email" placeholder="请输入邮箱地址" autocomplete="email" hidden />
+          <button type="button" class="btn btn-ghost btn-sm" id="authSendCode">获取验证码</button>
+        </div>
+        <p class="auth-field-err" id="authPhoneErr" hidden></p>
+      </div>
+      <div class="auth-field">
+        <label for="authCode">验证码</label>
+        <input id="authCode" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="输入短信 / 邮件验证码" />
+      </div>
+      <p class="auth-msg" id="authMsg" hidden></p>
+      <button type="submit" class="btn btn-primary auth-submit" id="authSubmit">登录 / 注册</button>
+    </form>
+    <div class="auth-divider"><span>或</span></div>
+    <button type="button" class="btn btn-ghost auth-wechat" id="authWechat">微信登录</button>
+    <p class="auth-note">首次输入验证码即自动注册账号；每个账号的数据独立保存在云端，仅本人可见。</p>
+    <p class="auth-origin-tip" id="authOriginTip" hidden>
+      直接打开本地文件不支持账号登录，请通过发布后的在线链接访问工作台。
+    </p>
+  </div>
+</div>
+
 <!-- Doodle × Glass 背景装饰：彩色柔光斑 + 手绘涂鸦星 -->
 <div class="sky" aria-hidden="true" data-page-node-id="UAieTNkFdH90Txxrs6w5bV">
   <div class="blob blob-1" data-page-node-id="djCNihzhdTEowGSi4nGbUo"></div>
@@ -30,6 +70,11 @@
     </div>
   </div>
   <div class="topbar-actions" data-page-node-id="A4EJFkX9ai0z2UrHUkgaNG">
+    <div class="account-chip" id="accountChip" hidden>
+      <span class="account-avatar" id="accountAvatar">账</span>
+      <span class="account-name" id="accountName">我的账号</span>
+      <button class="btn-link" id="btnSignOut" type="button">退出</button>
+    </div>
     <div class="class-chip" id="classChip" hidden data-page-node-id="cWGhxlZO7TetgLrkAWURhn">
       <span class="dot" data-page-node-id="jhZTQ2CFTQgUIwpojuTYbf"></span><span id="classChipText" data-page-node-id="WafYDOhnX7Isd07nybemz6"></span>
     </div>
@@ -298,7 +343,6 @@
           <h3 data-page-node-id="fAxixfTe2QlXuGKMTE9fvN">把学情表拖到这里</h3>
           <p data-page-node-id="TLknrhQjOtiEtBWVDArnk9">需包含「姓名 / 学员ID / 手机号」中任意一列。它是学员档案的主表，<b data-page-node-id="r13BC4lpi34wxQXFwCO7cD">再次导入会覆盖</b>已有档案。</p>
           <button class="btn btn-primary" id="btnPickRoster" data-page-node-id="jaCCdOAUD96I4NaH4CIC8x">选择学情表</button>
-          <button class="btn btn-ghost" id="btnLoadRoster" data-page-node-id="Ssy1pHWg3CHGvEwLVNyxkt">载入飞书学情表（170 人）</button>
           <input type="file" id="rosterInput" accept=".xlsx,.xls,.csv" hidden data-page-node-id="6uO3Sc6Jje4O6HZuZHeNmS" />
         </div>
         <div id="rosterResult" class="import-result" hidden data-page-node-id="51uOorAaXEcAIbODJaK7TF"></div>
@@ -361,7 +405,7 @@
         <button class="switch" id="swOnlyRoster" data-on="0" data-page-node-id="96pPsYqZqWHAy3Vz854mV6"><i data-page-node-id="A1UB0GF5HkA4vsXBzOXwN9"></i></button>
       </div>
 
-      <div class="set-row" id="rowGhToken" data-page-node-id="ghTokRow">
+      <div class="set-row" id="rowGhToken" data-page-node-id="ghTokRow" hidden>
         <div class="set-main" data-page-node-id="ghTokMain">
           <strong data-page-node-id="ghTokTitle">GitHub 访问令牌（一键同步）</strong>
           <span data-page-node-id="ghTokHint">用于「更新家长查询」直接把数据推送到公开站点。需 <b>repo</b> 权限的 Personal Access Token，仅保存在本机浏览器，不会上传。</span>
@@ -386,7 +430,29 @@
       <div class="course-split" id="courseSplit" data-page-node-id="XyfvO8RviiEtCFSTIUl8sS"></div>
     </div>
 
-    <div class="card" data-page-node-id="syncCard">
+    <div class="card" id="accountSyncCard">
+      <div class="card-head">
+        <h2>☁️ 我的账号与云端数据</h2>
+        <span class="sub" id="accountSyncSub">仅当前账号可见，与其他账号完全隔离</span>
+      </div>
+      <p class="sync-tip" id="accountSyncTip">
+        当前登录：<b id="accountSyncName">—</b>。你的学员数据会保存在该账号专属的云端空间，换设备登录同一账号即可继续；换账号则看到各自独立的数据。
+      </p>
+      <div class="sync-actions">
+        <button class="btn btn-primary" id="btnAccountSaveNow" type="button">立即保存到云端</button>
+        <button class="btn btn-ghost" id="btnAccountReload" type="button">从云端重新加载</button>
+        <button class="btn btn-ghost" id="btnAccountImportDB" type="button">导入工作台备份 JSON</button>
+        <input type="file" id="dbImportInput" accept=".json,application/json" hidden />
+        <span class="sync-status" id="accountCloudStatus">尚未同步</span>
+      </div>
+      <div class="sync-link-box">
+        <input type="text" id="accountParentLink" readonly placeholder="点「更新家长查询」后，这里会生成本账号专属的家长查询链接" />
+        <button class="btn btn-ghost btn-sm" id="btnCopyParentLink" type="button">复制链接</button>
+        <span class="sync-link-hint">每位老师的家长查询链接都带自己的账号标识，不会互相覆盖。</span>
+      </div>
+    </div>
+
+    <div class="card" data-page-node-id="syncCard" hidden>
       <div class="card-head" data-page-node-id="syncHead"><h2 data-page-node-id="syncTitle">跨设备同步</h2><span class="sub" data-page-node-id="syncSub">在其他手机 / 电脑上也能更新家长查询</span></div>
       <p class="sync-tip" data-page-node-id="syncTip">
         在<b>常用设备</b>点「更新家长查询」时，会顺带把数据脱敏备份到云端（手机号转为哈希、不保留家庭住址）。<br>
@@ -744,10 +810,11 @@
 <script src="vendor/xlsx.full.min.js"></script>
 <script src="assets/parser.js"></script>
 <script src="assets/sample-data.js"></script>
-<script src="assets/roster-data.js"></script>
 <script src="assets/parent-data.js"></script>
 <script src="assets/share-canvas.js"></script>
-<!-- WorkBuddy Cloud SDK（免密钥 LLM，用于 AI 生成评语） -->
+<!-- WorkBuddy Cloud SDK：账号登录与按用户隔离的云端数据 -->
+<script src="vendor/workbuddy-cloud-sdk.global.js"></script>
+<script src="assets/cloud.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

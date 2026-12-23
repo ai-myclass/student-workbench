@@ -382,7 +382,7 @@
 
   function emptyBlock(title, sub, withDemo) {
     return '<div class="empty-state-block">' +
-      '<img class="empty-state-img" src="assets/img/empty-state.svg" alt="" />' +
+      '<img class="empty-state-img" src="assets/img/deco-empty.png" alt="" />' +
       '<div class="empty-state-title">' + esc(title) + '</div>' +
       '<div class="empty-state-sub">' + esc(sub) + '</div>' +
       (withDemo ? '<div class="empty-state-actions">' +
@@ -396,7 +396,7 @@
     var activeEx = (db.activeCourses || []).filter(function (c) { return ex.indexOf(c) !== -1; });
     var kws = (SWB.settings(db).excludeKeywords || []).join('、') || '（空）';
     return '<div class="empty-state-block">' +
-      '<img class="empty-state-img" src="assets/img/empty-state.svg" alt="" />' +
+      '<img class="empty-state-img" src="assets/img/deco-empty.png" alt="" />' +
       '<div class="empty-state-title">当前没有可统计的正课</div>' +
       '<div class="empty-state-sub">' +
       (activeEx.length

@@ -21,6 +21,14 @@
     { key: 'score', label: '综合得分', color: '#EC4899', def: false }
   ];
 
+  /** 主题角色「途小跃点赞」：展示在分享图标题条右侧（模块加载时预取，未就绪时自动跳过） */
+  var YUE_LIKE_SRC = 'assets/img/yue-like.png';
+  var yueLikeImg = null;
+  if (typeof Image !== 'undefined') {
+    yueLikeImg = new Image();
+    yueLikeImg.src = YUE_LIKE_SRC;
+  }
+
   /* ---------------- 基础工具 ---------------- */
   function str(v) { return String(v === null || v === undefined ? '' : v).trim(); }
 
@@ -440,6 +448,12 @@
     ctx.fillStyle = '#fff';
     ctx.font = '800 46px "PingFang SC","Microsoft YaHei",sans-serif';
     ctx.fillText('学习情况分享', 188, 100);
+
+    // 主题角色「途小跃点赞」：立在标题条右侧，头顶略微探出条外，脚底贴标题条下沿
+    if (yueLikeImg && yueLikeImg.complete && yueLikeImg.naturalWidth) {
+      var yueH = 148, yueW = yueH * yueLikeImg.naturalWidth / yueLikeImg.naturalHeight;
+      ctx.drawImage(yueLikeImg, W - PAD - yueW - 18, 52 + 118 - yueH, yueW, yueH);
+    }
 
     // 学员信息卡
     var cardY = 200;

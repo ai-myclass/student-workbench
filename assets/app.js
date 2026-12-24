@@ -1321,7 +1321,7 @@
     var s = currentDrawer.student;
     var drawerCourses = effectiveShareCourses(s);
     var viewS = Object.assign({}, s, { stats: SWB.studentStats(db, s, drawerCourses) });
-    var autoPrev = SWBShare.buildTeacherComment(viewS, drawerCourses, db.autoLib);
+    var autoPrev = SWBShare.buildTeacherComment(viewS, drawerCourses, db.autoLib, currentChosenMetrics());
     var customPrev = s.customComment ? s.customComment : SWBShare.resolveCustomComment(viewS, db.commentLib || [], '');
     var pv = $('#cmtFullPreview');
     if (pv) pv.textContent = (autoPrev + (customPrev ? '\n' + customPrev : '')) || '（暂无学习数据，暂不能生成评语）';
@@ -1413,6 +1413,15 @@
 
   /** 依据学习数据自动生成教师评语（亲切、鼓励、有温度） */
   function buildTeacherComment(s, courses) { return SWBShare.buildTeacherComment(s, courses, db.autoLib); }
+  /** 读取分享图当前勾选的指标（与柱状图、指标卡、自动评语共用） */
+  function currentChosenMetrics() {
+    var chosen = {};
+    SHARE_METRICS.forEach(function (m) {
+      var cb = $('#shareOpts') && $('#shareOpts').querySelector('[data-metric="' + m.key + '"]');
+      chosen[m.key] = !!(cb && cb.checked);
+    });
+    return chosen;
+  }
   function arrMean(arr) { var t = 0; arr.forEach(function (v) { t += v; }); return t / arr.length; }
   function wrapText(ctx, text, maxW) {
     var out = [], line = '';
@@ -1432,11 +1441,7 @@
     // 勾选课节后，分享图顶部综合指标与评语按所选课节重算，避免"图里只列3讲、指标却按18讲"的口径错位
     s = Object.assign({}, s, { stats: SWB.studentStats(db, s, courses) });
     var showChips = $('#shareChips').checked;
-    var chosen = {};
-    SHARE_METRICS.forEach(function (m) {
-      var cb = $('#shareOpts').querySelector('[data-metric="' + m.key + '"]');
-      chosen[m.key] = !!(cb && cb.checked);
-    });
+    var chosen = currentChosenMetrics();
     // 阶段知识点：取与该学员展示讲次相交且有知识点的阶段（按阶段汇总）
     var knowledge = (db.knowledge || []).filter(function (k) {
       if (!k || !k.points || !k.points.length) return false;
@@ -1446,7 +1451,7 @@
       return { name: k.name || '阶段知识点', lessons: k.lessons || [], points: k.points };
     });
     // 评语：系统自动客观评价 + 老师自定义（评语库按综合分匹配 / 学员专属覆盖）
-    var autoComment = SWBShare.buildTeacherComment(s, courses, db.autoLib);
+    var autoComment = SWBShare.buildTeacherComment(s, courses, db.autoLib, chosen);
     var customComment = SWBShare.resolveCustomComment(s, db.commentLib || [], s.customComment || '');
     SWBShare.draw(cv, s, courses, {
       metrics: chosen,
@@ -1855,7 +1860,7 @@
       var cc = (s.customComment || '').trim();
       var drawerCourses = effectiveShareCourses(s);
       var viewS = Object.assign({}, s, { stats: SWB.studentStats(db, s, drawerCourses) });
-      var autoPrev = SWBShare.buildTeacherComment(viewS, drawerCourses, db.autoLib);
+      var autoPrev = SWBShare.buildTeacherComment(viewS, drawerCourses, db.autoLib, currentChosenMetrics());
       var customPrev = cc ? cc : SWBShare.resolveCustomComment(viewS, db.commentLib || [], '');
       var fullPrev = autoPrev + (customPrev ? '\n\n' + customPrev : '');
       html += '<div class="card"><div class="lesson-head"><h3>老师自定义评语</h3>' +

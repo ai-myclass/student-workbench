@@ -271,9 +271,11 @@
    * @param {object} s       学员对象
    * @param {string[]} courses 讲次名数组
    * @param {object} autoLib 客观评价库（可空 → 用默认模板）
+   * @param {object} chosen 已勾选展示的指标（{listen,accuracy,homework,score,...}；空则视为全部展示）
    */
-  function buildTeacherComment(s, courses, autoLib) {
+  function buildTeacherComment(s, courses, autoLib, chosen) {
     var st = s.stats || {};
+    var isOn = function (key) { return !chosen || !!chosen[key]; };
     var pct = function (v) { return v == null ? null : Math.round(v * 100); };
     var listen = pct(st.listen);
     var rawAcc = pct(st.accuracy);
@@ -285,11 +287,13 @@
     var name = s.name || '宝贝';
     var parts = [name + '同学，这一阶段的学习情况老师已经帮你整理好啦。'];
 
-    // 总体基调：按综合分给出真实、可落地的总评
-    var tScore = matchAutoTemplate(autoLib, 'score', score, name);
-    parts.push(tScore || defaultAutoLib().score[score >= 85 ? 0 : score >= 70 ? 1 : score >= 50 ? 2 : 3].text);
+    // 总体基调：按综合分给出真实、可落地的总评（仅勾选综合得分时展示）
+    if (isOn('score')) {
+      var tScore = matchAutoTemplate(autoLib, 'score', score, name);
+      parts.push(tScore || defaultAutoLib().score[score >= 85 ? 0 : score >= 70 ? 1 : score >= 50 ? 2 : 3].text);
+    }
 
-    if (listen != null) {
+    if (isOn('listen') && listen != null) {
       var tListen = matchAutoTemplate(autoLib, 'listen', listen, name);
       if (tListen) parts.push(tListen);
       else {
@@ -300,7 +304,7 @@
         else parts.push('课上有效听课率' + listen + '%，目前还未有效参与课堂，老师会在课前课后重点关注你，我们一起先把出勤和听课抓起来🤝');
       }
     }
-    if (rawAcc != null) {
+    if (isOn('accuracy') && rawAcc != null) {
       if (quizAnswer === 0) {
         parts.push('这一阶段的直播答题暂时还没有参与记录，下次课上记得积极答题，老师也想看到你的真实水平📝');
       } else {
@@ -311,7 +315,7 @@
         else parts.push('直播答题正确率' + rawAcc + '%，部分知识点还需要再巩固，课后可以多回顾笔记和回放📚');
       }
     }
-    if (hw != null) {
+    if (isOn('homework') && hw != null) {
       if (hwAssigned === 0) {
         parts.push('这一阶段还没有布置练习，老师会关注后续作业情况📋');
       } else {
@@ -351,13 +355,21 @@
     SHARE_METRICS.forEach(function (m) {
       chosen[m.key] = metrics ? !!metrics[m.key] : !!m.def;
     });
+    // 顶部综合指标卡片：只展示已勾选的指标，与柱状图 / 评语口径一致
+    var chips = [
+      { key: 'score', l: '综合得分', v: stats.score != null ? stats.score * 100 : null, c: '#60A5FA' },
+      { key: 'listen', l: '有效听课率', v: stats.listen != null ? stats.listen * 100 : null, c: '#3B82F6' },
+      { key: 'accuracy', l: '答题正确率', v: stats.accuracy != null ? Math.round(stats.accuracy * 100) : null, c: '#14B8A6' },
+      { key: 'homework', l: '练习完成率', v: stats.homework != null ? stats.homework * 100 : null, c: '#2563EB' },
+      { key: 'progress', l: '听课进度', v: stats.progress != null ? stats.progress * 100 : null, c: '#8B5CF6' }
+    ].filter(function (c) { return chosen[c.key]; });
 
     // 阶段知识点：仅保留有内容（已按阶段汇总，course 字段已改为 name）
     var knowledge = (opts.knowledge || []).filter(function (k) {
       return k && k.points && k.points.length;
     });
     // 自动客观评价（系统根据学习数据生成）
-    var autoComment = opts.autoComment != null ? opts.autoComment : buildTeacherComment(s, courses);
+    var autoComment = opts.autoComment != null ? opts.autoComment : buildTeacherComment(s, courses, null, chosen);
     // 老师自定义评语（评语库按综合分匹配 / 学员专属覆盖）
     var customComment = opts.customComment != null
       ? opts.customComment
@@ -405,7 +417,7 @@
     var chipsY = null, chartY = null, chartH = 0, knowY = null, knowH = 0, cmtY = null, cmtH = 0;
     var CHART_TOP = 176, CHART_PLOT_H = 390, CHART_BOT = 56;
 
-    if (showChips) { y += GAP; chipsY = y; y += 128; }
+    if (showChips && chips.length) { y += GAP; chipsY = y; y += 128; }
     if (showChart) {
       y += GAP + 16; chartY = y;   // 指标卡与折线图卡片之间再多 16px 呼吸感
       chartH = CHART_TOP + CHART_PLOT_H + CHART_BOT;
@@ -472,14 +484,8 @@
     ctx.fillText('学员ID ' + shortId(s.id), 52 + 188, cardY + 130);
 
     // 顶部综合指标卡片
-    if (showChips && chipsY != null) {
-      var chips = [
-        { l: '综合得分', v: stats.score != null ? stats.score * 100 : null, c: '#60A5FA' },
-        { l: '有效听课率', v: stats.listen != null ? stats.listen * 100 : null, c: '#3B82F6' },
-        { l: '答题正确率', v: stats.accuracy != null ? Math.round(stats.accuracy * 100) : null, c: '#14B8A6' },
-        { l: '练习完成率', v: stats.homework != null ? stats.homework * 100 : null, c: '#2563EB' }
-      ];
-      var n = 4, gap = 24, cw = (CARDW - gap * (n - 1)) / n, cy = chipsY, chh = 128;
+    if (showChips && chipsY != null && chips.length) {
+      var n = chips.length, gap = 24, cw = (CARDW - gap * (n - 1)) / n, cy = chipsY, chh = 128;
       chips.forEach(function (c2, i) {
         var x = 52 + i * (cw + gap);
         ctx.fillStyle = '#fff'; rr(ctx, x, cy, cw, chh, 20); ctx.fill();
